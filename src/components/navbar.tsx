@@ -16,7 +16,9 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
 
   const navItems = [
     { href: "#about", label: content.nav.about },
-    { href: "#experience", label: content.nav.experience },
+    ...(content.experience.items.length > 0
+      ? [{ href: "#experience", label: content.nav.experience }]
+      : []),
     { href: "#stack", label: content.nav.stack },
     { href: "#projects", label: content.nav.projects },
     { href: "#contact", label: content.nav.contact },

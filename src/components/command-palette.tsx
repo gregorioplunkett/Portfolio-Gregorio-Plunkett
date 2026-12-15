@@ -63,13 +63,17 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
         icon: User,
         action: () => navigateTo("#about"),
       },
-      {
-        id: "nav-experience",
-        group: "navigation",
-        label: content.nav.experience,
-        icon: Briefcase,
-        action: () => navigateTo("#experience"),
-      },
+      ...(content.experience.items.length > 0
+        ? [
+            {
+              id: "nav-experience",
+              group: "navigation" as const,
+              label: content.nav.experience,
+              icon: Briefcase,
+              action: () => navigateTo("#experience"),
+            },
+          ]
+        : []),
       {
         id: "nav-stack",
         group: "navigation",
