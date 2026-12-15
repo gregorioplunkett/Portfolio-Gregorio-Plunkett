@@ -32,13 +32,13 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
+    <header className="sticky top-0 z-40 w-full border-b border-emerald-950/10 bg-[#fafcfb]/85 backdrop-blur-md dark:border-emerald-500/15 dark:bg-[#070d0a]/85">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <a
           href="#top"
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 font-mono text-xs font-bold transition-colors group-hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:group-hover:border-zinc-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-600/30 bg-emerald-600/10 font-mono text-xs font-bold text-emerald-800 transition-colors group-hover:border-emerald-600/60 group-hover:bg-emerald-600/15 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300 dark:group-hover:border-emerald-400/60">
             {initials || "DV"}
           </span>
           <span className="hidden sm:inline">{content.profile.name}</span>
@@ -52,7 +52,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              className="rounded-lg px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:bg-emerald-500/10 hover:text-emerald-800 dark:text-zinc-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
             >
               {item.label}
             </a>
@@ -64,7 +64,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             type="button"
             onClick={onOpenCommandPalette}
             aria-label={content.nav.commandHint}
-            className="hidden items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-mono text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-emerald-950/15 bg-white px-2.5 py-1.5 font-mono text-xs text-zinc-500 transition-colors hover:border-emerald-600/40 hover:text-emerald-800 dark:border-emerald-500/20 dark:bg-[#0c1511] dark:text-zinc-400 dark:hover:border-emerald-400/40 dark:hover:text-emerald-300 sm:inline-flex"
           >
             <Command className="h-3.5 w-3.5" />
             <span>K</span>
@@ -73,7 +73,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-100/80 p-0.5 text-xs font-medium dark:border-zinc-800 dark:bg-zinc-900"
+            className="inline-flex items-center rounded-lg border border-emerald-950/15 bg-emerald-950/5 p-0.5 text-xs font-medium dark:border-emerald-500/20 dark:bg-[#0c1511]"
           >
             <button
               type="button"
@@ -81,8 +81,8 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               aria-pressed={locale === "es"}
               className={`rounded-md px-2 py-1 transition-colors ${
                 locale === "es"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-emerald-700 text-white shadow-xs dark:bg-emerald-400 dark:text-emerald-950"
+                  : "text-zinc-600 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300"
               }`}
             >
               ES
@@ -93,8 +93,8 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               aria-pressed={locale === "en"}
               className={`rounded-md px-2 py-1 transition-colors ${
                 locale === "en"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-emerald-700 text-white shadow-xs dark:bg-emerald-400 dark:text-emerald-950"
+                  : "text-zinc-600 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300"
               }`}
             >
               EN
@@ -107,7 +107,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               setTheme(resolvedTheme === "dark" ? "light" : "dark")
             }
             aria-label="Toggle theme"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-950/15 bg-white text-zinc-700 transition-colors hover:border-emerald-600/40 hover:bg-emerald-500/10 hover:text-emerald-800 dark:border-emerald-500/20 dark:bg-[#0c1511] dark:text-zinc-300 dark:hover:border-emerald-400/40 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
           >
             <Sun className="hidden h-4 w-4 dark:block" />
             <Moon className="block h-4 w-4 dark:hidden" />
@@ -118,7 +118,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-950/15 bg-white text-zinc-700 transition-colors hover:bg-emerald-500/10 dark:border-emerald-500/20 dark:bg-[#0c1511] dark:text-zinc-300 dark:hover:bg-emerald-400/10 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -132,7 +132,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile"
-          className="border-t border-zinc-200/70 bg-white px-4 py-3 dark:border-zinc-800/70 dark:bg-zinc-950 md:hidden"
+          className="border-t border-emerald-950/10 bg-[#fafcfb] px-4 py-3 dark:border-emerald-500/15 dark:bg-[#070d0a] md:hidden"
         >
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
@@ -140,7 +140,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-emerald-500/10 hover:text-emerald-800 dark:text-zinc-300 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
               >
                 {item.label}
               </a>

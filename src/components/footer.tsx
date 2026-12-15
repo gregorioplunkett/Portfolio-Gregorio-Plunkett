@@ -21,8 +21,8 @@ export function Footer() {
   return (
     <footer id="contact" className="scroll-mt-20 py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-zinc-200/80 bg-zinc-50/70 p-8 dark:border-zinc-800/80 dark:bg-zinc-900/40 sm:p-10">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+        <div className="rounded-3xl border border-emerald-600/20 bg-gradient-to-br from-emerald-500/10 via-white to-white p-8 dark:border-emerald-400/20 dark:from-emerald-500/10 dark:via-[#0c1511] dark:to-[#0c1511] sm:p-10">
+          <p className="font-mono text-xs font-medium uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
             {content.footer.eyebrow}
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl">
@@ -35,7 +35,7 @@ export function Footer() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${content.profile.socials.email}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
             >
               <Mail className="h-4 w-4" />
               {content.footer.sendEmail}
@@ -44,15 +44,15 @@ export function Footer() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-950/15 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-emerald-600/40 hover:bg-emerald-500/5 dark:border-emerald-500/20 dark:bg-[#070d0a] dark:text-zinc-100 dark:hover:border-emerald-400/40 dark:hover:bg-emerald-400/10"
             >
-              <Copy className="h-4 w-4" />
+              <Copy className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
               {content.profile.socials.email}
             </button>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-zinc-200/70 pt-6 text-xs text-zinc-500 dark:border-zinc-800/70 dark:text-zinc-400 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-emerald-950/10 pt-6 text-xs text-zinc-500 dark:border-emerald-500/15 dark:text-zinc-400 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <p>
               © 2026 {content.profile.name}. {content.footer.rights}
@@ -66,7 +66,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-emerald-500/10 hover:text-emerald-800 dark:text-zinc-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -75,14 +75,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-emerald-500/10 hover:text-emerald-800 dark:text-zinc-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${content.profile.socials.email}`}
               aria-label="Email"
-              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-emerald-500/10 hover:text-emerald-800 dark:text-zinc-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
             >
               <Mail className="h-4 w-4" />
             </a>

@@ -27,7 +27,7 @@ export function PortfolioShell() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-zinc-950 transition-colors dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="flex min-h-screen flex-col bg-[#fafcfb] text-zinc-950 transition-colors dark:bg-[#070d0a] dark:text-zinc-50">
       <Navbar onOpenCommandPalette={() => setCommandOpen(true)} />
       <main className="flex-1">
         <Hero />

@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-white text-zinc-950 selection:bg-zinc-900 selection:text-white dark:bg-zinc-950 dark:text-zinc-50 dark:selection:bg-zinc-100 dark:selection:text-zinc-950">
+      <body className="min-h-full bg-[#fafcfb] text-zinc-950 selection:bg-emerald-700 selection:text-white dark:bg-[#070d0a] dark:text-zinc-50 dark:selection:bg-emerald-400 dark:selection:text-emerald-950">
         <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />

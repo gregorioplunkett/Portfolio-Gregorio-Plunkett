@@ -10,7 +10,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-b border-zinc-200/70 py-16 dark:border-zinc-800/70 sm:py-20"
+      className="scroll-mt-20 border-b border-emerald-950/10 py-16 dark:border-emerald-500/15 sm:py-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -20,7 +20,7 @@ export function About() {
         className="mx-auto max-w-5xl px-4 sm:px-6"
       >
         <div className="mb-8 space-y-2">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <p className="font-mono text-xs font-medium uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
             {content.about.eyebrow}
           </p>
           <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl">
@@ -38,7 +38,7 @@ export function About() {
               <a
                 href={content.profile.cvUrl}
                 download={content.profile.cvFileName}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-900 transition-colors hover:border-emerald-600/50 hover:bg-emerald-500/15 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-400/15"
               >
                 <Download className="h-4 w-4" />
                 {content.about.downloadCv}
@@ -50,9 +50,9 @@ export function About() {
             {content.about.highlights.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/50"
+                className="rounded-2xl border border-emerald-950/10 bg-white/80 p-4 dark:border-emerald-500/15 dark:bg-[#0c1511]/80"
               >
-                <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                <p className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   {item.label}
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100">
