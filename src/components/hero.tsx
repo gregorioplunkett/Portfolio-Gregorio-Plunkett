@@ -166,14 +166,14 @@ export function Hero() {
           </div>
 
           <div className="relative shrink-0">
-            <div className="relative h-36 w-36 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:h-44 sm:w-44 md:h-52 md:w-52">
+            <div className="relative aspect-[4/5] w-40 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:w-48 md:w-56">
               <Image
                 src={content.profile.avatar}
                 alt={content.profile.name}
                 fill
                 priority
-                sizes="(max-width: 768px) 176px, 208px"
-                className="object-cover"
+                sizes="(max-width: 768px) 192px, 224px"
+                className="object-cover object-top"
               />
             </div>
           </div>
