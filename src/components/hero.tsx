@@ -165,7 +165,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative shrink-0">
+          <div className="relative shrink-0 self-center md:self-auto">
             <div className="relative aspect-[4/5] w-40 overflow-hidden rounded-3xl border border-line-strong bg-surface-alt shadow-md ring-4 ring-mint/60 dark:ring-indigo/40 sm:w-48 md:w-56">
               <Image
                 src={content.profile.avatar}
