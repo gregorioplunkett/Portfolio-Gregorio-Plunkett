@@ -219,6 +219,82 @@ export const en: PortfolioContent = {
         accent:
           "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
       },
+      {
+        id: "agua-ya",
+        title: "Agua Ya! - Feedback",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2026",
+        shortDescription:
+          "Feedback platform for a drinking water delivery ecosystem, part of a network of 5 interconnected REST API applications.",
+        fullDescription:
+          "AguaYa Feedback is a platform dedicated to managing ratings and customer feedback for the AguaYa water delivery service. It acts as a bridge between end customers (Buyer App), sellers (Seller App), logistics (Delivery/Control Plane), and administration (Analytics Dashboard), enabling transparent quality control across the delivery workflow. Users can rate orders with stars, comments, and photo evidence uploaded via Cloudinary, while sellers monitor their satisfaction metrics on a dedicated dashboard and administrators have moderation tools to preserve platform integrity.",
+        highlights: [
+          "Star ratings and reviews with Cloudinary photo uploads to document delivery condition.",
+          "REST API integration across a network of 5 interconnected apps (Buyer, Seller, Delivery, Analytics, and Feedback).",
+          "Seller metrics dashboard to track average customer satisfaction scores.",
+          "Role-based authentication with Clerk and moderation tools for platform administrators.",
+        ],
+        stack: [
+          "Next.js",
+          "Prisma",
+          "PostgreSQL",
+          "Tailwind CSS",
+          "Clerk",
+          "Cloudinary",
+          "REST API",
+          "Vercel",
+        ],
+        repoUrl: "https://github.com/IAW-2026/proyecto-b-feedback-aquadrom",
+        demoUrl: "https://proyecto-b-feedback-aquadrom.vercel.app",
+        image: "/images/aguayafeedbackimg.png",
+        accent:
+          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
+      {
+        id: "2048-game",
+        title: "2048 Game",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2025",
+        shortDescription:
+          "2048-style puzzle game built with a Prolog logic engine and a React frontend.",
+        fullDescription:
+          "2048 Game is a classic sliding-tile puzzle implemented with Prolog and React. Players slide numbered tiles across the board to merge matching values while all core game rules and board transitions are evaluated declaratively in Prolog.",
+        highlights: [
+          "Declarative board logic, tile sliding, merging rules, and score calculation implemented entirely in Prolog.",
+          "Seamless bridge between the Prolog logic engine and the React frontend powered by Pengines.",
+          "Real-time move validation, new tile spawning, and win/game-over state detection.",
+          "Interactive, responsive user interface built with React and JavaScript.",
+        ],
+        stack: ["JavaScript", "Prolog", "React", "Pengines"],
+        repoUrl: "https://github.com/gregorioplunkett/Proyecto-de-Logica---2048",
+        image: "/images/2048img.png",
+        accent:
+          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
+      {
+        id: "mario-java",
+        title: "Mario Game in Java",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2024",
+        shortDescription:
+          "Mario Bros-style platformer game implemented in Java.",
+        fullDescription:
+          "A custom Mario Bros-inspired platformer built in Java. Players control Mario across multiple levels and two distinct game modes, dodging and defeating enemies while collecting power-ups to increase their score.",
+        highlights: [
+          "Applied software design patterns to improve code structure and modularity.",
+          "Two distinct game modes, each with its own visual aesthetic.",
+          "Multi-level progression and scoring system.",
+          "Enemies and power-ups implemented to increase gameplay challenge and variety.",
+        ],
+        stack: ["Java", "Game Development"],
+        repoUrl: "https://github.com/gregorioplunkett/Mario-game-in-Java",
+        image: "/images/marioimg.png",
+        accent:
+          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
     ],
   },
   footer: {

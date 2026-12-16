@@ -221,6 +221,72 @@ export const es: PortfolioContent = {
         image: "/images/salamedicaimg.png",
         accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
       },
+      {
+        id: "agua-ya",
+        title: "Agua Ya! - Feedback",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2026",
+        shortDescription:
+          "Aplicacion de feedback para un sistema de delivery de agua potable. Forma parte de una red de 5 aplicaciones interconectadas con API REST.",
+        fullDescription:
+          "AguaYa Feedback es una plataforma especializada en la gestión de valoraciones y feedback para el servicio de entrega de agua AguaYa. El sistema actúa como puente entre el cliente final (Buyer App), el vendedor (Seller App), la logística (Delivery/Control Plane) y la administración (Analytics Dashboard), permitiendo un control de calidad transparente y eficiente sobre la logística de entrega. La aplicación permite a los usuarios calificar sus pedidos mediante un sistema de estrellas y comentarios, integrando la carga de fotografías con Cloudinary para evidenciar el estado de la entrega. Los vendedores cuentan con un tablero de métricas donde pueden monitorear su promedio de satisfacción, mientras que los administradores disponen de herramientas de moderación para mantener la integridad de la plataforma.",
+        highlights: [
+          "Sistema de calificaciones por estrellas y comentarios con carga de fotos mediante Cloudinary para evidenciar el estado de la entrega.",
+          "Integración vía API REST dentro de una red de 5 aplicaciones interconectadas (Buyer, Seller, Delivery, Analytics y Feedback).",
+          "Tablero de métricas para vendedores con monitoreo del promedio de satisfacción.",
+          "Herramientas de moderación y autenticación con Clerk para administradores y usuarios.",
+        ],
+        stack: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS", "Clerk", "Cloudinary", "API REST", "Vercel"],
+        repoUrl: "https://github.com/IAW-2026/proyecto-b-feedback-aquadrom",
+        demoUrl: "https://proyecto-b-feedback-aquadrom.vercel.app",
+        image: "/images/aguayafeedbackimg.png",
+        accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
+      {
+        id: "2048-game",
+        title: "2048 Game",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2025",
+        shortDescription:
+          "Juego al estilo 2048 implementado con Prolog + React.",
+        fullDescription:
+          "2048 Game es un juego clásico implementado con el lenguaje de programación Prolog y React. El juego consiste en deslizar fichas numéricas sobre un tablero para combinarlas.",
+        highlights: [
+          "Lógica declarativa del tablero, movimientos, fusión de fichas y cálculo de puntaje implementada íntegramente en Prolog.",
+          "Integración entre el motor lógico en Prolog y la interfaz web en React mediante Pengines.",
+          "Detección de estados de partida, generación de nuevas fichas y validación de jugadas en tiempo real.",
+          "Interfaz interactiva y responsiva desarrollada en React y JavaScript.",
+        ],
+        stack: ["JavaScript", "Prolog", "React", "Pengines"],
+        repoUrl: "https://github.com/gregorioplunkett/Proyecto-de-Logica---2048",
+        //demoUrl: "https://proyecto-b-feedback-aquadrom.vercel.app",
+        image: "/images/2048img.png",
+        accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
+      {
+        id: "mario-java",
+        title: "Mario Game in Java",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2024",
+        shortDescription:
+          "Juego de tipo Mario implementado en Java.",
+        fullDescription:
+          "Este proyecto es una versión personalizada de un juego de plataformas al estilo Mario Bros, programado en Java. Los jugadores pueden controlar a Mario mientras se desplaza a través de diferentes niveles y dos modos distintos de juego, enfrentándose a enemigos y recolectando power-ups para aumentar su puntuación.",
+        highlights: [
+          "Utilización de patrones de diseño para mejorar la estructura y modularidad del código.",
+          "Dos modos distintos de juego, cada uno con una estética distintiva.",
+          "Sistema de puntuación y niveles implementado.",
+          "Implementación de enemigos y power-ups para aumentar la dificultad y la diversión del juego.",
+        ],
+        stack: ["Java", "Game development"],
+        repoUrl: "https://github.com/gregorioplunkett/Mario-game-in-Java",
+        //demoUrl: "https://proyecto-b-feedback-aquadrom.vercel.app",
+        image: "/images/marioimg.png",
+        accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
     ],
   },
   footer: {
