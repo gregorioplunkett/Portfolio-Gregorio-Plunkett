@@ -48,8 +48,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed bottom-6 right-6 z-50 flex justify-end"
       >
         {message && (
-          <div className="flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-950 px-4 py-2.5 text-sm font-medium text-emerald-50 shadow-lg backdrop-blur dark:border-emerald-400/30 dark:bg-emerald-400 dark:text-emerald-950">
-            <Check className="h-4 w-4 text-emerald-400 dark:text-emerald-950" />
+          <div className="flex items-center gap-2 rounded-full border border-line-strong bg-primary px-4 py-2.5 text-sm font-medium text-primary-fg shadow-lg backdrop-blur">
+            <Check className="h-4 w-4" />
             <span>{message}</span>
           </div>
         )}

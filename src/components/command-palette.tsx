@@ -168,34 +168,34 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-emerald-950/15 bg-white shadow-2xl dark:border-emerald-500/20 dark:bg-[#0c1511]"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-emerald-950/10 px-4 py-3 dark:border-emerald-500/15">
-          <Search className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <Search className="h-4 w-4 text-accent" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={content.commandPalette.placeholder}
-            className="w-full bg-transparent text-sm text-zinc-950 outline-none placeholder:text-zinc-400 dark:text-zinc-50"
+            className="w-full bg-transparent text-sm text-fg outline-none placeholder:text-fg-muted"
           />
-          <kbd className="rounded border border-emerald-950/15 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 dark:border-emerald-500/20">
+          <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-fg-muted">
             ESC
           </kbd>
         </div>
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <p className="py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="py-8 text-center text-sm text-fg-muted">
               {content.commandPalette.noResults}
             </p>
           ) : (
             <div className="space-y-3">
               {navGroup.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <p className="px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
                     {content.commandPalette.groups.navigation}
                   </p>
                   {navGroup.map((item) => {
@@ -205,9 +205,9 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                         key={item.id}
                         type="button"
                         onClick={item.action}
-                        className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm text-zinc-700 transition-colors hover:bg-emerald-500/10 hover:text-emerald-900 dark:text-zinc-300 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-200"
+                        className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm text-fg-body transition-colors hover:bg-accent-soft hover:text-fg"
                       >
-                        <Icon className="h-4 w-4 text-emerald-700/70 dark:text-emerald-400/80" />
+                        <Icon className="h-4 w-4 text-steel" />
                         <span>{item.label}</span>
                       </button>
                     );
@@ -217,7 +217,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
 
               {actionGroup.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <p className="px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
                     {content.commandPalette.groups.actions}
                   </p>
                   {actionGroup.map((item) => {
@@ -227,9 +227,9 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                         key={item.id}
                         type="button"
                         onClick={item.action}
-                        className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm text-zinc-700 transition-colors hover:bg-emerald-500/10 hover:text-emerald-900 dark:text-zinc-300 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-200"
+                        className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm text-fg-body transition-colors hover:bg-accent-soft hover:text-fg"
                       >
-                        <Icon className="h-4 w-4 text-emerald-700/70 dark:text-emerald-400/80" />
+                        <Icon className="h-4 w-4 text-steel" />
                         <span>{item.label}</span>
                       </button>
                     );

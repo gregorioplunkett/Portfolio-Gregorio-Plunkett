@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Forum, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/providers";
 import { es } from "@/data/es";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const forum = Forum({
+  variable: "--font-forum",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -38,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${forum.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#fafcfb] text-zinc-950 selection:bg-emerald-700 selection:text-white dark:bg-[#070d0a] dark:text-zinc-50 dark:selection:bg-emerald-400 dark:selection:text-emerald-950">
+      <body className="min-h-full bg-bg text-fg selection:bg-primary selection:text-primary-fg">
         <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />

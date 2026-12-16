@@ -17,7 +17,7 @@ export function TechStack() {
   return (
     <section
       id="stack"
-      className="scroll-mt-20 border-b border-emerald-950/10 py-16 dark:border-emerald-500/15 sm:py-20"
+      className="scroll-mt-20 border-b border-line py-16 sm:py-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -27,13 +27,13 @@ export function TechStack() {
         className="mx-auto max-w-5xl px-4 sm:px-6"
       >
         <div className="mb-10 max-w-2xl space-y-2">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+          <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
             {content.stack.eyebrow}
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             {content.stack.title}
           </h2>
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+          <p className="text-sm leading-relaxed text-fg-body sm:text-base">
             {content.stack.subtitle}
           </p>
         </div>
@@ -44,13 +44,13 @@ export function TechStack() {
             return (
               <div
                 key={category.id}
-                className="rounded-2xl border border-emerald-950/10 bg-white/80 p-5 transition-colors hover:border-emerald-600/35 dark:border-emerald-500/15 dark:bg-[#0c1511]/80 dark:hover:border-emerald-400/35"
+                className="rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
               >
                 <div className="mb-4 flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-600/25 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-accent-soft text-fg">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                  <h3 className="text-sm font-semibold text-fg">
                     {category.title}
                   </h3>
                 </div>
@@ -59,7 +59,7 @@ export function TechStack() {
                   {category.items.map((tech) => (
                     <span
                       key={tech.name}
-                      className="rounded-lg border border-emerald-950/10 bg-[#fafcfb] px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-emerald-600/45 hover:bg-emerald-500/10 hover:text-emerald-900 dark:border-emerald-500/15 dark:bg-[#070d0a] dark:text-zinc-300 dark:hover:border-emerald-400/45 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-200"
+                      className="rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-medium text-fg-body transition-colors hover:border-line-strong hover:bg-mint/60 hover:text-navy dark:hover:bg-indigo/70 dark:hover:text-mint"
                     >
                       {tech.name}
                     </span>

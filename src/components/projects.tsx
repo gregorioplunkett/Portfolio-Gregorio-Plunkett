@@ -50,7 +50,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 border-b border-emerald-950/10 py-16 dark:border-emerald-500/15 sm:py-20"
+      className="scroll-mt-20 border-b border-line py-16 sm:py-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -61,13 +61,13 @@ export function Projects() {
       >
         <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl space-y-2">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+            <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
               {content.projects.eyebrow}
             </p>
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
               {content.projects.title}
             </h2>
-            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+            <p className="text-sm leading-relaxed text-fg-body sm:text-base">
               {content.projects.subtitle}
             </p>
           </div>
@@ -75,7 +75,7 @@ export function Projects() {
           <div
             role="group"
             aria-label="Filter projects"
-            className="inline-flex w-fit items-center rounded-xl border border-emerald-950/15 bg-emerald-950/5 p-1 text-xs font-medium dark:border-emerald-500/20 dark:bg-[#0c1511]"
+            className="inline-flex w-fit items-center rounded-xl border border-line bg-surface-alt p-1 text-xs font-medium"
           >
             {filterButtons.map((btn) => (
               <button
@@ -85,8 +85,8 @@ export function Projects() {
                 aria-pressed={filter === btn.value}
                 className={`rounded-lg px-3 py-1.5 transition-colors ${
                   filter === btn.value
-                    ? "bg-emerald-700 text-white shadow-xs dark:bg-emerald-400 dark:text-emerald-950"
-                    : "text-zinc-600 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300"
+                    ? "bg-primary text-primary-fg shadow-xs"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 {btn.label}
@@ -99,10 +99,10 @@ export function Projects() {
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-emerald-950/10 bg-white transition-all hover:-translate-y-0.5 hover:border-emerald-600/40 hover:shadow-sm dark:border-emerald-500/15 dark:bg-[#0c1511]/80 dark:hover:border-emerald-400/40"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all hover:-translate-y-0.5 hover:border-line-strong hover:shadow-sm"
             >
               <div
-                className={`relative h-40 w-full overflow-hidden border-b border-emerald-950/10 bg-gradient-to-br ${project.accent} dark:border-emerald-500/15`}
+                className={`relative h-40 w-full overflow-hidden border-b border-line bg-gradient-to-br ${project.accent}`}
               >
                 {project.image ? (
                   <Image
@@ -115,15 +115,15 @@ export function Projects() {
                 ) : (
                   <div className="flex h-full w-full flex-col justify-between p-4">
                     <div className="flex items-center justify-between">
-                      <span className="rounded-full border border-emerald-950/15 bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-900 backdrop-blur dark:border-emerald-400/25 dark:bg-[#070d0a]/80 dark:text-emerald-300">
+                      <span className="rounded-full border border-line bg-surface/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-fg backdrop-blur">
                         {content.projects.categoryLabels[project.category]}
                       </span>
-                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      <span className="font-mono text-xs text-fg-muted">
                         {project.year}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 text-zinc-700/80 dark:text-zinc-300/80">
-                      <FolderGit2 className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
+                    <div className="flex items-center gap-2 text-fg-body">
+                      <FolderGit2 className="h-5 w-5 text-accent" />
                       <span className="font-mono text-xs font-medium">
                         {project.role}
                       </span>
@@ -134,12 +134,12 @@ export function Projects() {
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  <h3 className="text-lg font-semibold tracking-tight text-fg">
                     {project.title}
                   </h3>
                 </div>
 
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-fg-body">
                   {project.shortDescription}
                 </p>
 
@@ -147,26 +147,26 @@ export function Projects() {
                   {project.stack.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-emerald-950/10 bg-emerald-500/5 px-2 py-0.5 font-mono text-[11px] text-emerald-900 dark:border-emerald-500/20 dark:bg-emerald-400/10 dark:text-emerald-300"
+                      className="rounded-md border border-line bg-surface-alt px-2 py-0.5 font-mono text-[11px] text-fg-body"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.stack.length > 4 && (
-                    <span className="rounded-md border border-emerald-950/10 bg-emerald-500/5 px-2 py-0.5 font-mono text-[11px] text-zinc-500 dark:border-emerald-500/20 dark:bg-emerald-400/10 dark:text-zinc-400">
+                    <span className="rounded-md border border-line bg-surface-alt px-2 py-0.5 font-mono text-[11px] text-fg-muted">
                       +{project.stack.length - 4}
                     </span>
                   )}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-emerald-950/10 pt-4 dark:border-emerald-500/15">
+                <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
                   <div className="flex items-center gap-3">
                     {project.repoUrl && (
                       <a
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 transition-colors hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg"
                       >
                         <GitHubIcon className="h-3.5 w-3.5" />
                         {content.projects.sourceCode}
@@ -177,7 +177,7 @@ export function Projects() {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 transition-colors hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         {content.projects.liveDemo}
@@ -188,7 +188,7 @@ export function Projects() {
                   <button
                     type="button"
                     onClick={() => setSelectedProjectId(project.id)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 transition-colors hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-fg"
                   >
                     {content.projects.viewDetails}
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -205,30 +205,30 @@ export function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/55 p-4 backdrop-blur-xs"
           onClick={() => setSelectedProjectId(null)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-emerald-950/15 bg-white p-6 shadow-2xl dark:border-emerald-500/20 dark:bg-[#0c1511]"
+            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line-strong bg-surface p-6 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-800 dark:border-emerald-400/25 dark:text-emerald-300">
+                  <span className="rounded-full border border-line bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-fg">
                     {content.projects.categoryLabels[selectedProject.category]}
                   </span>
-                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="font-mono text-xs text-fg-muted">
                     {selectedProject.year}
                   </span>
                 </div>
                 <h3
                   id="project-modal-title"
-                  className="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50"
+                  className="mt-2 text-2xl font-bold tracking-tight text-fg"
                 >
                   {selectedProject.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-emerald-800 dark:text-emerald-400">
+                <p className="mt-1 font-mono text-xs text-accent">
                   {content.projects.roleLabel}: {selectedProject.role}
                 </p>
               </div>
@@ -237,24 +237,24 @@ export function Projects() {
                 type="button"
                 onClick={() => setSelectedProjectId(null)}
                 aria-label={content.projects.closeModal}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-950/15 text-zinc-600 transition-colors hover:bg-emerald-500/10 hover:text-emerald-900 dark:border-emerald-500/20 dark:text-zinc-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-200"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-fg-muted transition-colors hover:bg-accent-soft hover:text-fg"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+            <p className="mt-5 text-sm leading-relaxed text-fg-body">
               {selectedProject.fullDescription}
             </p>
 
             <div className="mt-6">
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
                 {content.projects.highlightsLabel}
               </h4>
-              <ul className="mt-3 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+              <ul className="mt-3 space-y-2 text-sm text-fg-body">
                 {selectedProject.highlights.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -265,20 +265,20 @@ export function Projects() {
               {selectedProject.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-emerald-950/10 bg-emerald-500/5 px-2.5 py-1 font-mono text-xs text-emerald-900 dark:border-emerald-500/20 dark:bg-emerald-400/10 dark:text-emerald-300"
+                  className="rounded-md border border-line bg-surface-alt px-2.5 py-1 font-mono text-xs text-fg-body"
                 >
                   {tech}
                 </span>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-emerald-950/10 pt-5 dark:border-emerald-500/15">
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
               {selectedProject.demoUrl && (
                 <a
                   href={selectedProject.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
                 >
                   <ExternalLink className="h-4 w-4" />
                   {content.projects.liveDemo}
@@ -289,7 +289,7 @@ export function Projects() {
                   href={selectedProject.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-950/15 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-zinc-100 dark:hover:bg-emerald-400/10"
+                  className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-line-strong hover:bg-accent-soft"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   {content.projects.sourceCode}

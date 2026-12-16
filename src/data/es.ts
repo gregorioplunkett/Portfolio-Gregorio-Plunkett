@@ -93,6 +93,8 @@ export const es: PortfolioContent = {
           { name: "Prisma ORM" },
           { name: "Prolog" },
           { name: "LLM locales" },
+          { name: "C++" },
+
         ],
       },
       {
@@ -157,7 +159,7 @@ export const es: PortfolioContent = {
         stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Vercel"],
         repoUrl: "https://github.com/tu-usuario/pulse-analytics",
         demoUrl: "https://pulse-analytics.example.com",
-        accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
+        accent: "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
       },
       {
         id: "devboard-collab",
@@ -177,7 +179,7 @@ export const es: PortfolioContent = {
         stack: ["React", "TypeScript", "Node.js", "WebSockets", "Redis"],
         repoUrl: "https://github.com/tu-usuario/devboard",
         demoUrl: "https://devboard.example.com",
-        accent: "from-sky-500/20 via-indigo-500/10 to-transparent",
+        accent: "from-[#7CA5B8]/45 via-[#38369A]/20 to-transparent dark:from-[#7CA5B8]/30 dark:via-[#020887]/35",
       },
       {
         id: "finflow-app",
@@ -197,7 +199,7 @@ export const es: PortfolioContent = {
         stack: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
         repoUrl: "https://github.com/tu-usuario/finflow",
         demoUrl: "https://finflow.example.com",
-        accent: "from-amber-500/20 via-orange-500/10 to-transparent",
+        accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
       },
     ],
   },
