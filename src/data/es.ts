@@ -287,6 +287,49 @@ export const es: PortfolioContent = {
         image: "/images/marioimg.png",
         accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
       },
+      {
+        id: "agua-ya-analytics",
+        title: "Agua Ya! - Analytics",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2025",
+        shortDescription:
+          "Dashboard de un proyecto universitario sobre el análisis de métricas consolidadas para el servicio de entrega de agua AguaYa.",
+        fullDescription:
+          "Construcción colaborativa de un dashboard de métricas para el proyecto universitario AguaYa, que permite a los administradores y vendedores monitorear el desempeño del servicio de entrega de agua potable. El dashboard consolida datos de las aplicaciones Buyer, Seller y Delivery, proporcionando información valiosa sobre la satisfacción del cliente, tiempos de entrega y eficiencia operativa.",
+        highlights: [
+          "Gráficas interactivas y visualizaciones de datos utilizando Recharts para representar métricas clave del servicio de entrega de agua.",
+          "Integración vía API REST dentro de una red de 5 aplicaciones interconectadas (Buyer, Seller, Delivery, Analytics y Feedback).",
+          "Implementación de filtros y opciones de personalización para que los administradores puedan analizar los datos según sus necesidades.",
+        ],
+        stack: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS", "Clerk", "Cloudinary", "API REST", "Recharts", "Vercel"],
+        repoUrl: "https://github.com/IAW-2026/etapa-3-analytics-dashboard-aguaYa",
+        demoUrl: "https://etapa-3-analytics-dashboard-agua-ya.vercel.app/dashboard",
+        image: "/images/dashboardimg.png",
+        accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
+      {
+        id: "agua-ya-controlplane",
+        title: "Agua Ya! - Control Plane",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2025",
+        shortDescription:
+          "Panel de control de un proyecto universitario para el servicio de entrega de agua AguaYa.",
+        fullDescription:
+          "Panel de administración centralizado del ecosistema AguaYa. Permite a un superadministrador gestionar todas las apps del sistema desde un único lugar: vendedores, productos, pedidos, conductores, zonas, reseñas, valoraciones, transacciones y más.",
+        highlights: [
+          "Administración centralizada de entidades clave del ecosistema: vendedores, productos, pedidos, conductores y zonas de reparto.",
+          "Moderación y control de reseñas, valoraciones y transacciones desde un único panel.",
+          "Integración vía API REST con el resto de las aplicaciones de la red AguaYa (Buyer, Seller, Delivery, Analytics y Feedback).",
+          "Autenticación y control de acceso restringido a superadministradores mediante Clerk.",
+        ],
+        stack: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS", "Clerk", "Cloudinary", "API REST", "Vercel"],
+        repoUrl: "https://github.com/IAW-2026/etapa-3-control-plane-aguaYa",
+        demoUrl: "https://etapa-3-control-plane-agua-ya.vercel.app/sign-in",
+        image: "/images/controlplaneimg.png",
+        accent: "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
+      },
     ],
   },
   footer: {
