@@ -3,28 +3,26 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, FolderGit2, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ExternalLink,
+  FileDown,
+  FolderGit2,
+  X,
+} from "lucide-react";
 import { GitHubIcon } from "@/components/brand-icons";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { useLanguage } from "@/context/language-context";
-import type { ProjectCategory, ProjectItem } from "@/data";
-
-type FilterValue = "all" | ProjectCategory;
+import type { ProjectItem } from "@/data";
 
 export function Projects() {
   const { content } = useLanguage();
-  const [filter, setFilter] = useState<FilterValue>("all");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null
   );
 
   const selectedProject: ProjectItem | null =
     content.projects.items.find((p) => p.id === selectedProjectId) ?? null;
-
-  const filteredProjects =
-    filter === "all"
-      ? content.projects.items
-      : content.projects.items.filter((item) => item.category === filter);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -36,12 +34,6 @@ export function Projects() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedProject]);
-
-  const filterButtons: { value: FilterValue; label: string }[] = [
-    { value: "all", label: content.projects.filters.all },
-    { value: "personal", label: content.projects.filters.personal },
-    { value: "collaboration", label: content.projects.filters.collaboration },
-  ];
 
   return (
     <section
@@ -55,87 +47,48 @@ export function Projects() {
         transition={{ duration: 0.4, ease: "easeOut" }}
         className="mx-auto max-w-5xl px-4 sm:px-6"
       >
-        <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-xl space-y-2">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
-              {content.projects.eyebrow}
-            </p>
-            <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-              {content.projects.title}
-            </h2>
-            <p className="text-sm leading-relaxed text-fg-body sm:text-base">
-              {content.projects.subtitle}
-            </p>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Filter projects"
-            className="inline-flex w-fit items-center rounded-xl border border-line bg-surface-alt p-1 text-xs font-medium"
-          >
-            {filterButtons.map((btn) => {
-              const active = filter === btn.value;
-              return (
-                <button
-                  key={btn.value}
-                  type="button"
-                  onClick={() => setFilter(btn.value)}
-                  aria-pressed={active}
-                  className={`relative rounded-lg px-3 py-1.5 transition-colors ${
-                    active ? "text-primary-fg" : "text-fg-muted hover:text-fg"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="project-filter-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 rounded-lg bg-primary shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10">{btn.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="mb-10 max-w-xl space-y-2">
+          <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
+            {content.projects.eyebrow}
+          </p>
+          <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
+            {content.projects.title}
+          </h2>
+          <p className="text-sm leading-relaxed text-fg-body sm:text-base">
+            {content.projects.subtitle}
+          </p>
         </div>
 
-        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: -8 }}
-                transition={{
-                  layout: { type: "spring", stiffness: 320, damping: 28 },
-                  duration: 0.25,
-                }}
-                className="flex"
-              >
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {content.projects.items.map((project) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="flex"
+            >
                 <SpotlightCard className="group flex w-full flex-col rounded-2xl border border-line bg-surface transition-all hover:-translate-y-0.5 hover:border-line-strong hover:shadow-sm">
                   <div
-                    className={`relative h-40 w-full overflow-hidden border-b border-line bg-gradient-to-br ${project.accent}`}
+                    className={`relative h-44 w-full overflow-hidden border-b border-line bg-gradient-to-br ${project.accent}`}
                   >
                     {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                      <>
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <span className="absolute right-3 top-3 rounded-full border border-line bg-surface/85 px-2.5 py-0.5 font-mono text-[11px] text-fg backdrop-blur-sm">
+                          {project.year}
+                        </span>
+                      </>
                     ) : (
                       <div className="flex h-full w-full flex-col justify-between p-4">
-                        <div className="flex items-center justify-between">
-                          <span className="rounded-full border border-line bg-surface/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-fg backdrop-blur">
-                            {content.projects.categoryLabels[project.category]}
-                          </span>
+                        <div className="flex items-center justify-end">
                           <span className="font-mono text-xs text-fg-muted">
                             {project.year}
                           </span>
@@ -151,10 +104,15 @@ export function Projects() {
                   </div>
 
                   <div className="relative z-20 flex flex-1 flex-col p-5">
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-0.5">
                       <h3 className="text-lg font-semibold tracking-tight text-fg">
                         {project.title}
                       </h3>
+                      {project.image && (
+                        <p className="font-mono text-xs text-accent">
+                          {project.role}
+                        </p>
+                      )}
                     </div>
 
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-fg-body">
@@ -201,6 +159,17 @@ export function Projects() {
                             {content.projects.liveDemo}
                           </a>
                         )}
+                        {project.documentUrl && (
+                          <a
+                            href={project.documentUrl}
+                            download={project.documentFileName ?? true}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg"
+                          >
+                            <FileDown className="h-3.5 w-3.5" />
+                            {project.documentLabel ??
+                              content.projects.downloadReport}
+                          </a>
+                        )}
                       </div>
 
                       <button
@@ -216,8 +185,7 @@ export function Projects() {
                 </SpotlightCard>
               </motion.article>
             ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
       </motion.div>
 
       <AnimatePresence>
@@ -243,14 +211,9 @@ export function Projects() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-line bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-fg">
-                      {content.projects.categoryLabels[selectedProject.category]}
-                    </span>
-                    <span className="font-mono text-xs text-fg-muted">
-                      {selectedProject.year}
-                    </span>
-                  </div>
+                  <span className="font-mono text-xs text-fg-muted">
+                    {selectedProject.year}
+                  </span>
                   <h3
                     id="project-modal-title"
                     className="mt-2 text-2xl font-bold tracking-tight text-fg"
@@ -271,6 +234,18 @@ export function Projects() {
                   <X className="h-4 w-4" />
                 </button>
               </div>
+
+              {selectedProject.image && (
+                <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-xl border border-line bg-surface-alt">
+                  <Image
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 576px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
 
               <p className="mt-5 text-sm leading-relaxed text-fg-body">
                 {selectedProject.fullDescription}
@@ -322,6 +297,17 @@ export function Projects() {
                   >
                     <GitHubIcon className="h-4 w-4" />
                     {content.projects.sourceCode}
+                  </a>
+                )}
+                {selectedProject.documentUrl && (
+                  <a
+                    href={selectedProject.documentUrl}
+                    download={selectedProject.documentFileName ?? true}
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+                  >
+                    <FileDown className="h-4 w-4" />
+                    {selectedProject.documentLabel ??
+                      content.projects.downloadReport}
                   </a>
                 )}
               </div>

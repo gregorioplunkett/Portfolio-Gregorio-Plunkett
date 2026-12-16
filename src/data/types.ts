@@ -41,6 +41,9 @@ export interface ProjectItem {
   stack: string[];
   repoUrl?: string;
   demoUrl?: string;
+  documentUrl?: string;
+  documentFileName?: string;
+  documentLabel?: string;
   image?: string;
   accent: string;
 }
@@ -112,6 +115,7 @@ export interface PortfolioContent {
     viewDetails: string;
     liveDemo: string;
     sourceCode: string;
+    downloadReport: string;
     roleLabel: string;
     highlightsLabel: string;
     closeModal: string;
