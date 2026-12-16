@@ -50,7 +50,10 @@ export const en: PortfolioContent = {
     paragraphs: [
       "I am an advanced Information Systems Engineering student at Universidad Nacional del Sur (UNS), focused on Full-Stack software development and designing maintainable systems.",
       "Throughout my degree and personal projects, I have worked across the entire software development lifecycle: from requirements elicitation and architecture design (Hexagonal Architecture, Modular Monolith, C4 diagrams) to implementation, deployment, and performance testing. I have also worked in agile teams with incremental deliveries and built experimental local AI solutions, such as agents powered by Python and Ollama. In addition, I designed technology innovation proposals for a university challenge, integrating Real-World Asset (RWA) tokenization, regulatory analysis, and financial modeling.",
-      "Core stack: Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python · Data & Tools: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel · Engineering: Agile Methodologies (Scrum), Software Architecture, Requirements Engineering, QA.",
+      "Core stack: ",
+      "· Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python ",
+      "· Data & Tools: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel ",
+      "· Engineering: Agile Methodologies (Scrum), Software Architecture, Requirements Engineering, QA.",
       "I am looking to keep growing within development teams where I can bring technical judgment, best practices, and enthusiasm for solving real-world problems.",
     ],
     downloadCv: "Download Resume (PDF)",
@@ -300,7 +303,7 @@ export const en: PortfolioContent = {
         title: "Agua Ya! - Analytics",
         category: "personal",
         role: "Full Stack Developer",
-        year: "2026",
+        year: "2025",
         shortDescription:
           "Consolidated analytics dashboard for the AguaYa drinking water delivery university project.",
         fullDescription:
@@ -324,38 +327,6 @@ export const en: PortfolioContent = {
         repoUrl: "https://github.com/IAW-2026/etapa-3-analytics-dashboard-aguaYa",
         demoUrl: "https://etapa-3-analytics-dashboard-agua-ya.vercel.app/dashboard",
         image: "/images/dashboardimg.png",
-        accent:
-          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
-      },
-      {
-        id: "agua-ya-controlplane",
-        title: "Agua Ya! - Control Plane",
-        category: "personal",
-        role: "Full Stack Developer",
-        year: "2025",
-        shortDescription:
-          "Centralized control plane for the AguaYa drinking water delivery university project.",
-        fullDescription:
-          "Centralized administration panel for the AguaYa ecosystem. Enables a superadministrator to manage every application in the network from a single interface: sellers, products, orders, drivers, delivery zones, reviews, ratings, transactions, and more.",
-        highlights: [
-          "Centralized management of core ecosystem entities: sellers, products, orders, drivers, and delivery zones.",
-          "Unified oversight and moderation of reviews, ratings, and transactions from a single dashboard.",
-          "REST API integration across the interconnected AguaYa network (Buyer, Seller, Delivery, Analytics, and Feedback).",
-          "Authentication and superadmin-restricted access control powered by Clerk.",
-        ],
-        stack: [
-          "Next.js",
-          "Prisma",
-          "PostgreSQL",
-          "Tailwind CSS",
-          "Clerk",
-          "Cloudinary",
-          "REST API",
-          "Vercel",
-        ],
-        repoUrl: "https://github.com/IAW-2026/etapa-3-control-plane-aguaYa",
-        demoUrl: "https://etapa-3-control-plane-agua-ya.vercel.app/sign-in",
-        image: "/images/controlplaneimg.png",
         accent:
           "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#A9DBB8]/25 dark:via-[#38369A]/35",
       },

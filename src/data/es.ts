@@ -50,7 +50,10 @@ export const es: PortfolioContent = {
     paragraphs: [
       "Soy estudiante avanzado de Ingeniería en Sistemas en la Universidad Nacional del Sur (UNS), con foco en el desarrollo de software Full-Stack y el diseño de sistemas mantenibles.",
       "A lo largo de la carrera y en proyectos propios trabajé en todo el ciclo de vida del software: desde el relevamiento de requerimientos y el diseño de arquitectura (Arquitectura Hexagonal, Monolito Modular, diagramas C4) hasta la implementación, despliegue y pruebas de rendimiento. También participé en equipos ágiles con entregas incrementales y desarrollé soluciones experimentales con IA local, como agentes construidos con Python y Ollama. También diseñé propuestas de innovación tecnológica en el marco de un challenge universitario, integrando tokenización de activos reales (RWA), análisis regulatorio y modelado financiero.",
-      "Stack principal: Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python · Datos & Herramientas: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel · Ingeniería: Metodologías Ágiles (Scrum), Arquitectura de Software, Ingeniería de Requerimientos, QA.",
+      "Stack principal: ",
+      "· Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python ",
+      "· Datos & Herramientas: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel ",
+      "· Ingeniería: Metodologías Ágiles (Scrum), Arquitectura de Software, Ingeniería de Requerimientos, QA.",
       "Busco seguir creciendo en equipos de desarrollo donde pueda aportar criterio técnico, buenas prácticas y ganas de resolver problemas reales.",
     ],
     downloadCv: "Descargar CV (PDF)",
