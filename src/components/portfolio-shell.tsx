@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
@@ -9,9 +10,14 @@ import { TechStack } from "@/components/tech-stack";
 import { Projects } from "@/components/projects";
 import { Footer } from "@/components/footer";
 import { CommandPalette } from "@/components/command-palette";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { BasketballGame } from "@/components/basketball-game";
+import { useLanguage } from "@/context/language-context";
 
 export function PortfolioShell() {
+  const { locale } = useLanguage();
   const [commandOpen, setCommandOpen] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -20,6 +26,7 @@ export function PortfolioShell() {
         setCommandOpen((prev) => !prev);
       } else if (event.key === "Escape") {
         setCommandOpen(false);
+        setGameOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -28,19 +35,30 @@ export function PortfolioShell() {
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-fg transition-colors">
-      <Navbar onOpenCommandPalette={() => setCommandOpen(true)} />
-      <main className="flex-1">
+      <ScrollProgress />
+      <Navbar
+        onOpenCommandPalette={() => setCommandOpen(true)}
+        onOpenGame={() => setGameOpen(true)}
+      />
+      <motion.main
+        key={locale}
+        initial={{ opacity: 0.4, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="flex-1"
+      >
         <Hero />
         <About />
         <Experience />
         <TechStack />
         <Projects />
-      </main>
+      </motion.main>
       <Footer />
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
       />
+      <BasketballGame open={gameOpen} onClose={() => setGameOpen(false)} />
     </div>
   );
 }

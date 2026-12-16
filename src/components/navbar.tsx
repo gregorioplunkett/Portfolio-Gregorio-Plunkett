@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import { useTheme } from "next-themes";
+import { motion } from "framer-motion";
 import { Command, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { BasketballIcon } from "@/components/basketball-game";
 
 interface NavbarProps {
   onOpenCommandPalette: () => void;
+  onOpenGame: () => void;
 }
 
-export function Navbar({ onOpenCommandPalette }: NavbarProps) {
+export function Navbar({ onOpenCommandPalette, onOpenGame }: NavbarProps) {
   const { locale, setLocale, content } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -75,31 +78,54 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             aria-label="Language"
             className="inline-flex items-center rounded-lg border border-line bg-surface-alt p-0.5 text-xs font-medium"
           >
-            <button
-              type="button"
-              onClick={() => setLocale("es")}
-              aria-pressed={locale === "es"}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                locale === "es"
-                  ? "bg-primary text-primary-fg shadow-xs"
-                  : "text-fg-muted hover:text-fg"
-              }`}
-            >
-              ES
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              aria-pressed={locale === "en"}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                locale === "en"
-                  ? "bg-primary text-primary-fg shadow-xs"
-                  : "text-fg-muted hover:text-fg"
-              }`}
-            >
-              EN
-            </button>
+            {(["es", "en"] as const).map((lang) => {
+              const active = locale === lang;
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setLocale(lang)}
+                  aria-pressed={active}
+                  className={`relative rounded-md px-2 py-1 transition-colors ${
+                    active ? "text-primary-fg" : "text-fg-muted hover:text-fg"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="lang-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-md bg-primary shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10 uppercase">{lang}</span>
+                </button>
+              );
+            })}
           </div>
+
+          <motion.button
+            type="button"
+            onClick={onOpenGame}
+            whileHover={{ rotate: 18, scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
+            aria-label={
+              locale === "es"
+                ? "Jugar tiro al aro"
+                : "Play basketball mini-game"
+            }
+            title={
+              locale === "es"
+                ? "Tiro al aro (Easter Egg)"
+                : "Hoop Shot (Easter Egg)"
+            }
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-accent transition-colors hover:border-line-strong hover:bg-accent-soft hover:text-fg"
+          >
+            <BasketballIcon className="h-4 w-4" />
+          </motion.button>
 
           <button
             type="button"

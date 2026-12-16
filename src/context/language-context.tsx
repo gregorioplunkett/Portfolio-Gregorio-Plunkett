@@ -6,16 +6,20 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { dictionaries, type Locale, type PortfolioContent } from "@/data";
+import { LanguageTransition } from "@/components/language-transition";
 
 interface LanguageContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
   content: PortfolioContent;
+  isTransitioning: boolean;
 }
 
 const STORAGE_KEY = "portfolio-locale";
@@ -54,11 +58,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     getServerLocale
   );
 
+  const [transitionTarget, setTransitionTarget] = useState<Locale | null>(null);
+  const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => {
+  useEffect(() => {
+    return () => {
+      if (swapTimerRef.current) clearTimeout(swapTimerRef.current);
+      if (endTimerRef.current) clearTimeout(endTimerRef.current);
+    };
+  }, []);
+
+  const commitLocale = useCallback((next: Locale) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -66,6 +81,35 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
+
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return;
+
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReducedMotion) {
+        commitLocale(next);
+        return;
+      }
+
+      if (swapTimerRef.current) clearTimeout(swapTimerRef.current);
+      if (endTimerRef.current) clearTimeout(endTimerRef.current);
+
+      setTransitionTarget(next);
+
+      swapTimerRef.current = setTimeout(() => {
+        commitLocale(next);
+      }, 280);
+
+      endTimerRef.current = setTimeout(() => {
+        setTransitionTarget(null);
+      }, 620);
+    },
+    [commitLocale, locale]
+  );
 
   const toggleLocale = useCallback(() => {
     setLocale(locale === "es" ? "en" : "es");
@@ -77,13 +121,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLocale,
       toggleLocale,
       content: dictionaries[locale],
+      isTransitioning: transitionTarget !== null,
     }),
-    [locale, setLocale, toggleLocale]
+    [locale, setLocale, toggleLocale, transitionTarget]
   );
 
   return (
     <LanguageContext.Provider value={value}>
       {children}
+      <LanguageTransition targetLocale={transitionTarget} />
     </LanguageContext.Provider>
   );
 }
