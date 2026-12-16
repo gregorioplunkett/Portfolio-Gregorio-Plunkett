@@ -29,7 +29,7 @@ export function About() {
         </div>
 
         <div className="grid gap-10 lg:grid-cols-3">
-          <div className="space-y-4 text-base leading-relaxed text-fg-body lg:col-span-2">
+          <div className="space-y-4 text-justify text-base leading-relaxed text-fg-body lg:col-span-2">
             {content.about.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}

@@ -12,7 +12,7 @@ export const es: PortfolioContent = {
       "Portfolio personal de Gregorio Plunkett. Proyectos, tecnologías y contacto.",
   },
   profile: {
-    name: "Gregorio Plunkett",
+    name: "Soy Gregorio Plunkett",
     role: "Estudiante avanzado de Ingenieria en Sistemas de la Información (UNS) - Full Stack Developer",
     headline:
       "Construyo aplicaciones web rápidas, accesibles y escalables con foco en la experiencia de usuario y código mantenible.",

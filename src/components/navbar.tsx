@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
-import { Command, Menu, Moon, Sun, X } from "lucide-react";
+import { Command, Home, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { BasketballIcon } from "@/components/basketball-game";
 
@@ -27,22 +27,16 @@ export function Navbar({ onOpenCommandPalette, onOpenGame }: NavbarProps) {
     { href: "#contact", label: content.nav.contact },
   ];
 
-  const initials = content.profile.name
-    .split(" ")
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-
   return (
     <header className="sticky top-0 z-40 w-full border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <a
           href="#top"
+          aria-label={locale === "es" ? "Inicio" : "Home"}
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-fg"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-mint/70 font-mono text-xs font-bold text-navy transition-colors group-hover:bg-sage dark:bg-indigo/50 dark:text-mint dark:group-hover:bg-indigo/80">
-            {initials || "DV"}
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-mint/70 text-navy transition-colors group-hover:bg-sage dark:bg-indigo/50 dark:text-mint dark:group-hover:bg-indigo/80">
+            <Home className="h-4 w-4" />
           </span>
           <span className="hidden sm:inline">{content.profile.name}</span>
         </a>

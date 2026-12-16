@@ -12,7 +12,7 @@ export const en: PortfolioContent = {
       "Personal software developer portfolio of Gregorio Plunkett. Projects, tech stack, and contact.",
   },
   profile: {
-    name: "Gregorio Plunkett",
+    name: "I'm Gregorio Plunkett",
     role: "Advanced Software Engineer Student (UNS) - Full Stack Developer",
     headline:
       "I build fast, accessible, and scalable web applications with a strong focus on user experience and maintainable code.",
@@ -93,6 +93,7 @@ export const en: PortfolioContent = {
           { name: "Prisma ORM" },
           { name: "Prolog" },
           { name: "Local LLMs" },
+          { name: "C++" },
         ],
       },
       {
