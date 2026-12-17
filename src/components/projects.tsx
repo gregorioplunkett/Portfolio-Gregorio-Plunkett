@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon } from "@/components/brand-icons";
 import { SpotlightCard } from "@/components/spotlight-card";
+import { ProjectModalFlair } from "@/components/project-modal-flair";
 import { useLanguage } from "@/context/language-context";
 import type { ProjectItem } from "@/data";
 
@@ -210,7 +211,7 @@ export function Projects() {
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4">
-                <div>
+                <div className="min-w-0">
                   <span className="font-mono text-xs text-fg-muted">
                     {selectedProject.year}
                   </span>
@@ -225,14 +226,17 @@ export function Projects() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedProjectId(null)}
-                  aria-label={content.projects.closeModal}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-fg-muted transition-colors hover:bg-accent-soft hover:text-fg"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <div className="flex shrink-0 items-start gap-3">
+                  <ProjectModalFlair projectId={selectedProject.id} />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProjectId(null)}
+                    aria-label={content.projects.closeModal}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-fg-muted transition-colors hover:bg-accent-soft hover:text-fg"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               {selectedProject.image && (

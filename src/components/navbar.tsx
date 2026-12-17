@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { Command, Home, Menu, Moon, Sun, X } from "lucide-react";
@@ -16,16 +16,49 @@ export function Navbar({ onOpenCommandPalette, onOpenGame }: NavbarProps) {
   const { locale, setLocale, content } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("");
 
-  const navItems = [
-    { href: "#about", label: content.nav.about },
-    ...(content.experience.items.length > 0
-      ? [{ href: "#experience", label: content.nav.experience }]
-      : []),
-    { href: "#stack", label: content.nav.stack },
-    { href: "#projects", label: content.nav.projects },
-    { href: "#contact", label: content.nav.contact },
-  ];
+  const navItems = useMemo(
+    () => [
+      { href: "#about", label: content.nav.about },
+      ...(content.experience.items.length > 0
+        ? [{ href: "#experience", label: content.nav.experience }]
+        : []),
+      { href: "#stack", label: content.nav.stack },
+      { href: "#projects", label: content.nav.projects },
+      { href: "#contact", label: content.nav.contact },
+    ],
+    [content]
+  );
+
+  useEffect(() => {
+    const ids = ["top", ...navItems.map((item) => item.href.slice(1))];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          const id = visible[0].target.id;
+          setActiveHref(id === "top" ? "" : `#${id}`);
+        }
+      },
+      {
+        rootMargin: "-30% 0px -55% 0px",
+        threshold: [0, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [navItems, locale]);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-line bg-bg/85 backdrop-blur-md">
@@ -45,15 +78,34 @@ export function Navbar({ onOpenCommandPalette, onOpenGame }: NavbarProps) {
           aria-label="Primary"
           className="hidden items-center gap-1 md:flex"
         >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-lg px-3 py-1.5 text-sm text-fg-body transition-colors hover:bg-accent-soft hover:text-fg"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                  isActive
+                    ? "font-medium text-fg"
+                    : "text-fg-body hover:bg-accent-soft/60 hover:text-fg"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    transition={{
+                      type: "spring",
+                      stiffness: 420,
+                      damping: 32,
+                    }}
+                    className="absolute inset-0 rounded-lg border border-line bg-accent-soft"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -155,16 +207,23 @@ export function Navbar({ onOpenCommandPalette, onOpenGame }: NavbarProps) {
           className="border-t border-line bg-bg px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-fg-body transition-colors hover:bg-accent-soft hover:text-fg"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-accent-soft text-fg"
+                      : "text-fg-body hover:bg-accent-soft/60 hover:text-fg"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
         </nav>
       )}

@@ -12,6 +12,7 @@ import { Footer } from "@/components/footer";
 import { CommandPalette } from "@/components/command-palette";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { BasketballGame } from "@/components/basketball-game";
+import { BackToTop } from "@/components/back-to-top";
 import { useLanguage } from "@/context/language-context";
 
 export function PortfolioShell() {
@@ -54,6 +55,7 @@ export function PortfolioShell() {
         <Projects />
       </motion.main>
       <Footer />
+      <BackToTop />
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
