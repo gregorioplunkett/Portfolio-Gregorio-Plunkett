@@ -49,7 +49,7 @@ export const en: PortfolioContent = {
     title: "Thoughtful engineering for real-world products",
     paragraphs: [
       "I am an advanced Information Systems Engineering student at Universidad Nacional del Sur (UNS), focused on Full-Stack software development and designing maintainable systems.",
-      "Throughout my degree and personal projects, I have worked across the entire software development lifecycle: from requirements elicitation and architecture design (Hexagonal Architecture, Modular Monolith, C4 diagrams) to implementation, deployment, and performance testing. I have also worked in agile teams with incremental deliveries and built experimental local AI solutions, such as agents powered by Python and Ollama. In addition, I designed technology innovation proposals for a university challenge, integrating Real-World Asset (RWA) tokenization, regulatory analysis, and financial modeling.",
+      "Throughout my degree and personal projects, I have worked across the entire software development lifecycle: from requirements elicitation and architecture design to implementation, deployment, and performance testing. I have also worked in agile teams with incremental deliveries and built experimental local AI solutions, such as agents powered by Python and Ollama. In addition, I designed technology innovation proposals for a university challenge, integrating Real-World Asset (RWA) tokenization, regulatory analysis, and financial modeling.",
       "Core stack: ",
       "· Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python ",
       "· Data & Tools: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel ",
@@ -60,7 +60,7 @@ export const en: PortfolioContent = {
     highlights: [
       { label: "Focus", value: "Full-Stack & Architecture" },
       { label: "Languages", value: "Spanish (Native) · English (Cambridge B2)" },
-      { label: "Work style", value: "Remote / Hybrid" },
+      { label: "Work style", value: "Remote / Hybrid / In-Person" },
     ],
   },
   experience: {

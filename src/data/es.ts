@@ -49,7 +49,7 @@ export const es: PortfolioContent = {
     title: "Ingeniería prolija al servicio de productos reales",
     paragraphs: [
       "Soy estudiante avanzado de Ingeniería en Sistemas en la Universidad Nacional del Sur (UNS), con foco en el desarrollo de software Full-Stack y el diseño de sistemas mantenibles.",
-      "A lo largo de la carrera y en proyectos propios trabajé en todo el ciclo de vida del software: desde el relevamiento de requerimientos y el diseño de arquitectura (Arquitectura Hexagonal, Monolito Modular, diagramas C4) hasta la implementación, despliegue y pruebas de rendimiento. También participé en equipos ágiles con entregas incrementales y desarrollé soluciones experimentales con IA local, como agentes construidos con Python y Ollama. También diseñé propuestas de innovación tecnológica en el marco de un challenge universitario, integrando tokenización de activos reales (RWA), análisis regulatorio y modelado financiero.",
+      "A lo largo de la carrera y en proyectos propios trabajé en todo el ciclo de vida del software: desde el relevamiento de requerimientos y el diseño de arquitectura hasta la implementación, despliegue y pruebas de rendimiento. También participé en equipos ágiles con entregas incrementales y desarrollé soluciones experimentales con IA local, como agentes construidos con Python y Ollama. También diseñé propuestas de innovación tecnológica en el marco de un challenge universitario, integrando tokenización de activos reales (RWA), análisis regulatorio y modelado financiero.",
       "Stack principal: ",
       "· Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python ",
       "· Datos & Herramientas: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel ",
@@ -60,7 +60,7 @@ export const es: PortfolioContent = {
     highlights: [
       { label: "Enfoque", value: "Full-Stack & Arquitectura" },
       { label: "Idiomas", value: "Español (Nativo) · Inglés (Cambridge B2)" },
-      { label: "Modalidad", value: "Remoto / Híbrido" },
+      { label: "Modalidad", value: "Remoto / Híbrido / Presencial" },
     ],
   },
   experience: {
