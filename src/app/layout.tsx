@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-gregorio-plunkett.vercel.app"),
   title: es.meta.title,
   description: es.meta.description,
   openGraph: {
