@@ -210,14 +210,18 @@ export function Projects() {
               className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line-strong bg-surface p-6 shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
+              <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <div className="order-1 flex justify-center pt-1 sm:order-2 sm:shrink-0 sm:pt-0">
+                  <ProjectModalFlair projectId={selectedProject.id} />
+                </div>
+
+                <div className="order-2 min-w-0 sm:order-1 sm:flex-1">
                   <span className="font-mono text-xs text-fg-muted">
                     {selectedProject.year}
                   </span>
                   <h3
                     id="project-modal-title"
-                    className="mt-2 text-2xl font-bold tracking-tight text-fg"
+                    className="mt-1.5 text-2xl font-bold tracking-tight text-fg"
                   >
                     {selectedProject.title}
                   </h3>
@@ -226,17 +230,14 @@ export function Projects() {
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-start gap-3">
-                  <ProjectModalFlair projectId={selectedProject.id} />
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProjectId(null)}
-                    aria-label={content.projects.closeModal}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-fg-muted transition-colors hover:bg-accent-soft hover:text-fg"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProjectId(null)}
+                  aria-label={content.projects.closeModal}
+                  className="absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-lg border border-line text-fg-muted transition-colors hover:bg-accent-soft hover:text-fg sm:static sm:order-3 sm:shrink-0"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
 
               {selectedProject.image && (
