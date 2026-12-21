@@ -146,6 +146,29 @@ export const es: PortfolioContent = {
     closeModal: "Cerrar",
     items: [
       {
+        id: "nba-courtlens",
+        title: "NBA CourtLens",
+        category: "collaboration",
+        role: "Full Stack Developer",
+        year: "2026",
+        shortDescription:
+          "Dashboard interactivo en Python para analítica de la NBA con mapas de tiro vectoriales, seguimiento Play-by-Play, modelos de Machine Learning de calidad de tiro (xFG%), caché local en SQLite y exportación de reportes PDF/CSV.",
+        fullDescription:
+          "Plataforma web interactiva de análisis de datos y Machine Learning aplicada al básquet de la NBA. Permite explorar mapas de tiro vectoriales (Shot Charts) con filtros situacionales (Clutch Time, zona, distancia y tipo de jugada), analizar partidos minuto a minuto (Play-by-Play, Lead Tracker y detección automática de rachas), comparar jugadores cara a cara y exportar planillas de scouting en PDF y CSV. Incluye un pipeline ETL con estrategia cache-first sobre SQLite conectado a la API oficial de NBA Stats, y un módulo de Machine Learning (xFG%) que compara Regresión Logística y Random Forest con validación cruzada para estimar la calidad esperada de cada tiro y medir el rendimiento sobre lo esperado (Shot Making Over Expected). Aclaro que el proyecto deployado solo funciona con datos guardados en caché, ya que la API oficial de NBA Stats requiere autenticación y no permite consultas masivas.",
+        highlights: [
+          "ETL Cache-First con NBA Stats: ingesta automática vía nba_api con caché relacional en SQLite para consultas instantáneas.",
+          "Shot Charts vectoriales en Plotly: mapas de puntos, calor (KDE) y eficiencia por zona con filtros situacionales y Clutch Time.",
+          "Play-by-Play en detalle: Lead Tracker minuto a minuto, parciales por cuarto y detección automática de rachas (Scoring Runs).",
+          "Machine Learning (xFG%): Regresión Logística y Random Forest con 5-Fold CV, calibración y ranking de Shot Making Over Expected.",
+          "Reportes de scouting en PDF/CSV: exportación automática con KPIs, cancha en Matplotlib, zonas y registro de tiros (fpdf2)."
+        ],
+        stack: ["Python", "Plotly", "Streamlit", "Machine Learning", "Api NBA Stats", "SQLite", "Pandas", "NumPy", "Matplotlib"],
+        repoUrl: "https://github.com/gregorioplunkett/NBA-CourtLens",
+        demoUrl: "https://nbacourtlens.streamlit.app/",
+        image: "/images/nbacourtlens.png",
+        accent: "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
+      },
+      {
         id: "agente-fisica",
         title: "Agente Física I",
         category: "collaboration",

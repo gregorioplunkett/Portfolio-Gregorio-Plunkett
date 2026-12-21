@@ -145,6 +145,40 @@ export const en: PortfolioContent = {
     closeModal: "Close",
     items: [
       {
+        id: "nba-courtlens",
+        title: "NBA CourtLens",
+        category: "collaboration",
+        role: "Full Stack Developer",
+        year: "2026",
+        shortDescription:
+          "Interactive Python analytics dashboard for the NBA featuring vector shot charts, Play-by-Play tracking, expected shot quality ML models (xFG%), local SQLite caching, and PDF/CSV scouting report exports.",
+        fullDescription:
+          "Interactive data analytics and Machine Learning web platform built for NBA basketball. Explore vector Shot Charts with situational filters (Clutch Time, court zone, distance, and play type), break down games minute-by-minute (Play-by-Play, Lead Tracker, and automatic Scoring Runs detection), compare players head-to-head, and export scouting reports in PDF and CSV. Powered by a cache-first SQLite ETL pipeline connected to the official NBA Stats API and an xFG% Machine Learning module comparing Logistic Regression and Random Forest with cross-validation to estimate expected shot quality and measure Shot Making Over Expected. In the deployed version, the system only works with data stored on the local cache because of restricted access to the NBA Stats API, but the codebase is fully functional and can be run locally with an internet connection to fetch data from the API.",
+        highlights: [
+          "Cache-First ETL with NBA Stats: automated ingestion via nba_api backed by a relational SQLite cache for instant queries.",
+          "Vector Shot Charts in Plotly: scatter maps, KDE heatmaps, and zone efficiency with situational and Clutch Time filters.",
+          "Detailed Play-by-Play: minute-by-minute Lead Tracker, quarter splits, and automatic Scoring Runs detection.",
+          "Machine Learning (xFG%): Logistic Regression & Random Forest with 5-Fold CV, calibration, and Shot Making Over Expected rankings.",
+          "PDF/CSV Scouting Reports: automated exports featuring KPIs, Matplotlib half-court diagrams, zone breakdowns, and shot logs (fpdf2).",
+        ],
+        stack: [
+          "Python",
+          "Plotly",
+          "Streamlit",
+          "Machine Learning",
+          "NBA Stats API",
+          "SQLite",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+        ],
+        repoUrl: "https://github.com/gregorioplunkett/NBA-CourtLens",
+        demoUrl: "https://nbacourtlens.streamlit.app/",
+        image: "/images/nbacourtlens.png",
+        accent:
+          "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
+      },
+      {
         id: "agente-fisica",
         title: "Physics I Agent",
         category: "collaboration",

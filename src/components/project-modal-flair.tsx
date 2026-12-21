@@ -10,6 +10,8 @@ interface ProjectModalFlairProps {
 
 export function ProjectModalFlair({ projectId }: ProjectModalFlairProps) {
   switch (projectId) {
+    case "nba-courtlens":
+      return <NbaCourtLensFlair />;
     case "agente-fisica":
       return <PhysicsOrbitFlair />;
     case "token-challenge":
@@ -29,6 +31,52 @@ export function ProjectModalFlair({ projectId }: ProjectModalFlairProps) {
     default:
       return null;
   }
+}
+
+/* 0. NBA CourtLens — Logo NBA flotando y rotando en su propio eje */
+function NbaCourtLensFlair() {
+  return (
+    <div
+      className="relative flex h-24 w-24 flex-col items-center justify-center"
+      style={{ perspective: 700 }}
+    >
+      {/* Subtle ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2 rounded-full bg-gradient-to-tr from-indigo/25 via-steel/25 to-mint/25 blur-lg dark:from-indigo/45 dark:via-steel/30 dark:to-mint/25"
+      />
+
+      {/* Floating + 3D axis-spinning NBA logo */}
+      <motion.div
+        animate={{ y: [-3, 3, -3] }}
+        transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+        className="relative flex items-center justify-center"
+      >
+        <motion.div
+          animate={{ rotateY: [0, 360] }}
+          transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
+          style={{ transformStyle: "preserve-3d" }}
+          className="relative h-20 w-20 drop-shadow-[0_8px_14px_rgba(2,8,135,0.22)] dark:drop-shadow-[0_8px_16px_rgba(198,235,190,0.22)]"
+        >
+          <Image
+            src="/images/nba-logo-nba-icon-transparent-free-png.webp"
+            alt="NBA CourtLens"
+            fill
+            sizes="80px"
+            className="object-contain"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Subtle levitation floor shadow */}
+      <motion.span
+        aria-hidden="true"
+        animate={{ scaleX: [0.85, 1.08, 0.85], opacity: [0.22, 0.42, 0.22] }}
+        transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+        className="mt-1 h-1.5 w-10 rounded-full bg-navy/30 blur-[2px] dark:bg-mint/30"
+      />
+    </div>
+  );
 }
 
 /* 1. Agente Física I — Partícula orbitando con vectores v, a_c y tracker HSV */
