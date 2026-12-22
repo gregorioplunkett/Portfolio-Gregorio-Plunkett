@@ -169,6 +169,36 @@ export const es: PortfolioContent = {
         accent: "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
       },
       {
+        id: "undead-flags",
+        title: "Undead Flags",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2026",
+        shortDescription:
+          "Juego 2D de navegador en pixel-art donde defendés tu posición ante oleadas de zombies tipeando el nombre de banderas del mundo en inglés lo más rápido posible.",
+        fullDescription:
+          "Juego 2D de defensa en navegador con renderizado pixel-perfect sobre HTML5 Canvas. Muestra una bandera del mundo a la vez junto a un campo de texto: los aciertos exactos infligen daño completo al zombie más cercano con bonus por velocidad y racha, los errores de ortografía aplican daño reducido y los fallos rotan la bandera automáticamente. Incluye oleadas progresivas, efectos de combate, estadísticas, puntajes y audio retro 8-bit.",
+        highlights: [
+          "Bucle de juego 2D pixel-perfect en HTML5 Canvas con sprites animados de soldado, zombies y efectos visuales de combate.",
+          "Base completa de banderas del mundo en inglés (flag-icons) con evaluación de ortografía, bonus por velocidad y sistema de rachas.",
+          "Combate horizontal con oleadas progresivas de dificultad creciente.",
+          "Pantallas de inicio, pausa y Game Over, tablero de estadísticas/puntajes y efectos de sonido retro 8-bit.",
+        ],
+        stack: [
+          "TypeScript",
+          "Vite",
+          "HTML5 Canvas",
+          "CSS",
+          "flag-icons",
+          "Vercel",
+        ],
+        repoUrl: "https://github.com/gregorioplunkett/Undead-Flags",
+        demoUrl: "https://undead-flags.vercel.app/",
+        image: "/images/undead.png",
+        accent:
+          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#38369A]/45 dark:via-[#A9DBB8]/20",
+      },
+      {
         id: "agente-fisica",
         title: "Agente Física I",
         category: "collaboration",

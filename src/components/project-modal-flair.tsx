@@ -12,6 +12,8 @@ export function ProjectModalFlair({ projectId }: ProjectModalFlairProps) {
   switch (projectId) {
     case "nba-courtlens":
       return <NbaCourtLensFlair />;
+    case "undead-flags":
+      return <UndeadFlagsFlair />;
     case "agente-fisica":
       return <PhysicsOrbitFlair />;
     case "token-challenge":
@@ -75,6 +77,78 @@ function NbaCourtLensFlair() {
         transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
         className="mt-1 h-1.5 w-10 rounded-full bg-navy/30 blur-[2px] dark:bg-mint/30"
       />
+    </div>
+  );
+}
+
+/* 0b. Undead Flags — Soldado pixel-art disparando ráfagas con retroceso */
+function UndeadFlagsFlair() {
+  return (
+    <div className="relative flex h-20 w-44 items-center overflow-hidden">
+      {/* Soldier sprite with crisp shooting recoil */}
+      <motion.div
+        animate={{ x: [0, -3, 0, -2, 0] }}
+        transition={{
+          repeat: Infinity,
+          duration: 1.5,
+          times: [0, 0.12, 0.28, 0.45, 0.65],
+          ease: "easeOut",
+        }}
+        className="relative z-10 h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-[#e5eaf0] shadow-xs"
+      >
+        <Image
+          src="/images/soldado-disparando.webp"
+          alt="Undead Flags Soldier"
+          fill
+          sizes="64px"
+          className="object-contain object-bottom p-0.5 [image-rendering:pixelated]"
+        />
+      </motion.div>
+
+      {/* Tracer bullets firing from the rifle barrel to the right */}
+      <div className="relative h-16 flex-1 overflow-hidden">
+        {[0, 0.45, 0.9].map((delay, idx) => (
+          <motion.span
+            key={idx}
+            initial={{ x: -4, opacity: 0 }}
+            animate={{ x: [-4, 108], opacity: [0, 1, 1, 0] }}
+            transition={{
+              repeat: Infinity,
+              duration: 0.75,
+              delay,
+              repeatDelay: 0.75,
+              ease: "linear",
+            }}
+            className="absolute top-[29px] h-[3px] w-4 rounded-full bg-gradient-to-r from-amber-400 via-mint to-primary shadow-[0_0_6px_rgba(251,191,36,0.75)]"
+          />
+        ))}
+
+        {/* Impact spark at the far right */}
+        <motion.span
+          animate={{
+            scale: [0.3, 1.3, 0.3],
+            opacity: [0, 0.9, 0],
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 0.75,
+            delay: 0.62,
+            repeatDelay: 0.75,
+            ease: "easeOut",
+          }}
+          className="absolute right-1.5 top-[25px] h-2.5 w-2.5 rounded-full bg-mint shadow-[0_0_8px_rgba(198,235,190,0.9)] dark:bg-mint"
+        />
+
+        {/* Subtle pixel ground line */}
+        <div className="absolute inset-x-0 bottom-1 flex h-1.5 gap-[2px]">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <span
+              key={idx}
+              className="h-full flex-1 rounded-[1px] bg-steel/35 dark:bg-steel/25"
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
