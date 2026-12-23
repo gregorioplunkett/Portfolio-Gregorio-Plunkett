@@ -20,7 +20,7 @@ export const en: PortfolioContent = {
     available: false,
     location: "Bahía Blanca, Argentina",
     timezone: "America/Argentina/Buenos_Aires",
-    avatar: "/images/FotoPortf.png",
+    avatar: "/images/gregogoodquality.jpeg",
     cvUrl: "/cv/cv-en.pdf",
     cvFileName: "CV-Gregorio-Plunkett-EN.pdf",
     socials: {

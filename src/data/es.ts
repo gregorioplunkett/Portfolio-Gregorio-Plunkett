@@ -20,7 +20,7 @@ export const es: PortfolioContent = {
     available: false,
     location: "Bahía Blanca, Argentina",
     timezone: "America/Argentina/Buenos_Aires",
-    avatar: "/images/FotoPortf.png",
+    avatar: "/images/gregogoodquality.jpeg",
     cvUrl: "/cv/cv-es.pdf",
     cvFileName: "CV-Gregorio-Plunkett-ES.pdf",
     socials: {
@@ -48,13 +48,13 @@ export const es: PortfolioContent = {
     eyebrow: "Sobre mí",
     title: "Ingeniería prolija al servicio de productos reales",
     paragraphs: [
-      "Soy estudiante avanzado de **Ingeniería en Sistemas** en la **Universidad Nacional del Sur (UNS)**, con foco en el desarrollo de software **Full-Stack** y el diseño de sistemas mantenibles.",
-      "A lo largo de la carrera y en proyectos propios trabajé en todo el ciclo de vida del software: desde el relevamiento de requerimientos y el **diseño de arquitectura** hasta la implementación, despliegue y pruebas de rendimiento. También participé en **equipos ágiles** con entregas incrementales y desarrollé soluciones experimentales con **IA local**, como agentes construidos con **Python y Ollama**. También diseñé propuestas de innovación tecnológica en el marco de un challenge universitario, integrando **tokenización de activos reales (RWA)**, análisis regulatorio y modelado financiero.",
-      "**Stack principal:**",
-      "· **Frontend & Backend:** TypeScript, React, Next.js, Node.js, NestJS, Java, Python",
-      "· **Datos & Herramientas:** PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel",
-      "· **Ingeniería:** Metodologías Ágiles (**Scrum**), **Arquitectura de Software**, Ingeniería de Requerimientos, **QA**.",
-      "Busco seguir creciendo en equipos de desarrollo donde pueda aportar criterio técnico, **buenas prácticas** y ganas de resolver problemas reales.",
+      "Soy estudiante avanzado de Ingeniería en Sistemas en la Universidad Nacional del Sur (UNS), con foco en el desarrollo de software Full-Stack y el diseño de sistemas mantenibles.",
+      "A lo largo de la carrera y en proyectos propios trabajé en todo el ciclo de vida del software: desde el relevamiento de requerimientos y el diseño de arquitectura hasta la implementación, despliegue y pruebas de rendimiento. También participé en equipos ágiles con entregas incrementales y desarrollé soluciones experimentales con IA local, como agentes construidos con Python y Ollama. También diseñé propuestas de innovación tecnológica en el marco de un challenge universitario, integrando tokenización de activos reales (RWA), análisis regulatorio y modelado financiero.",
+      "Stack principal: ",
+      "· Frontend & Backend: TypeScript, React, Next.js, Node.js, NestJS, Java, Python ",
+      "· Datos & Herramientas: PostgreSQL, Prisma, Git/GitHub, Postman, k6, Vercel ",
+      "· Ingeniería: Metodologías Ágiles (Scrum), Arquitectura de Software, Ingeniería de Requerimientos, QA.",
+      "Busco seguir creciendo en equipos de desarrollo donde pueda aportar criterio técnico, buenas prácticas y ganas de resolver problemas reales.",
     ],
     downloadCv: "Descargar CV (PDF)",
     highlights: [
@@ -146,6 +146,28 @@ export const es: PortfolioContent = {
     closeModal: "Cerrar",
     items: [
       {
+        id: "undead-flags",
+        title: "Undead Flags",
+        category: "collaboration",
+        role: "Game Developer",
+        year: "2026",
+        shortDescription: "Juego tematizado en zombies en donde el jugador debe tipear nombres de paises para sobrevivir.",
+        fullDescription:
+          "El juego tiene como objetivo mejorar tanto el conocimiento de geografia, como la velocidad de tipeo y reaccion. ",
+        highlights: [
+          "ETL Cache-First con NBA Stats: ingesta automática vía nba_api con caché relacional en SQLite para consultas instantáneas.",
+          "Shot Charts vectoriales en Plotly: mapas de puntos, calor (KDE) y eficiencia por zona con filtros situacionales y Clutch Time.",
+          "Play-by-Play en detalle: Lead Tracker minuto a minuto, parciales por cuarto y detección automática de rachas (Scoring Runs).",
+          "Machine Learning (xFG%): Regresión Logística y Random Forest con 5-Fold CV, calibración y ranking de Shot Making Over Expected.",
+          "Reportes de scouting en PDF/CSV: exportación automática con KPIs, cancha en Matplotlib, zonas y registro de tiros (fpdf2)."
+        ],
+        stack: ["Python", "Plotly", "Streamlit", "Machine Learning", "Api NBA Stats", "SQLite", "Pandas", "NumPy", "Matplotlib"],
+        repoUrl: "https://github.com/gregorioplunkett/NBA-CourtLens",
+        demoUrl: "https://nbacourtlens.streamlit.app/",
+        image: "/images/nbacourtlens.png",
+        accent: "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
+      },
+      {
         id: "nba-courtlens",
         title: "NBA CourtLens",
         category: "collaboration",
@@ -167,36 +189,6 @@ export const es: PortfolioContent = {
         demoUrl: "https://nbacourtlens.streamlit.app/",
         image: "/images/nbacourtlens.png",
         accent: "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
-      },
-      {
-        id: "undead-flags",
-        title: "Undead Flags",
-        category: "personal",
-        role: "Full Stack Developer",
-        year: "2026",
-        shortDescription:
-          "Juego 2D de navegador en pixel-art donde defendés tu posición ante oleadas de zombies tipeando el nombre de banderas del mundo en inglés lo más rápido posible.",
-        fullDescription:
-          "Juego 2D de defensa en navegador con renderizado pixel-perfect sobre HTML5 Canvas. Muestra una bandera del mundo a la vez junto a un campo de texto: los aciertos exactos infligen daño completo al zombie más cercano con bonus por velocidad y racha, los errores de ortografía aplican daño reducido y los fallos rotan la bandera automáticamente. Incluye oleadas progresivas, efectos de combate, estadísticas, puntajes y audio retro 8-bit.",
-        highlights: [
-          "Bucle de juego 2D pixel-perfect en HTML5 Canvas con sprites animados de soldado, zombies y efectos visuales de combate.",
-          "Base completa de banderas del mundo en inglés (flag-icons) con evaluación de ortografía, bonus por velocidad y sistema de rachas.",
-          "Combate horizontal con oleadas progresivas de dificultad creciente.",
-          "Pantallas de inicio, pausa y Game Over, tablero de estadísticas/puntajes y efectos de sonido retro 8-bit.",
-        ],
-        stack: [
-          "TypeScript",
-          "Vite",
-          "HTML5 Canvas",
-          "CSS",
-          "flag-icons",
-          "Vercel",
-        ],
-        repoUrl: "https://github.com/gregorioplunkett/Undead-Flags",
-        demoUrl: "https://undead-flags.vercel.app/",
-        image: "/images/undead.png",
-        accent:
-          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#38369A]/45 dark:via-[#A9DBB8]/20",
       },
       {
         id: "agente-fisica",
