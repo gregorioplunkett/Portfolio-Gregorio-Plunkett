@@ -79,7 +79,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-line py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-line pt-14 sm:pt-20"
     >
       <div
         aria-hidden="true"
@@ -87,8 +87,8 @@ export function Hero() {
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col-reverse items-start justify-between gap-10 md:flex-row md:items-center">
-          <div className="max-w-2xl space-y-6">
+        <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end md:gap-8">
+          <div className="max-w-2xl space-y-6 pb-4 md:pb-20">
             {content.profile.available && (
               <div className="inline-flex items-center gap-2 rounded-full border border-sage bg-mint/55 px-3 py-1 text-xs font-medium text-navy dark:border-sage/35 dark:bg-sage/15 dark:text-mint">
                 <span className="relative flex h-2 w-2">
@@ -214,15 +214,20 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative shrink-0 self-center md:self-auto">
-            <div className="relative aspect-[4/5] w-40 overflow-hidden rounded-3xl border border-line-strong bg-surface-alt shadow-md ring-4 ring-mint/60 dark:ring-indigo/40 sm:w-48 md:w-56">
+          <div className="relative shrink-0 self-center md:self-end">
+            {/* Soft ambient glow behind the silhouette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-4 bottom-0 top-8 -z-10 rounded-full bg-gradient-to-t from-mint/60 via-steel/25 to-transparent blur-3xl dark:from-indigo/60 dark:via-steel/20"
+            />
+            <div className="relative aspect-[712/1000] w-64 sm:w-72 md:w-80 lg:w-[350px]">
               <Image
                 src={content.profile.avatar}
                 alt={content.profile.name}
                 fill
                 priority
-                sizes="(max-width: 768px) 192px, 224px"
-                className="object-cover object-top"
+                sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, (max-width: 1024px) 320px, 350px"
+                className="object-contain object-bottom drop-shadow-[0_14px_24px_rgba(2,8,135,0.18)] dark:drop-shadow-[0_14px_28px_rgba(198,235,190,0.14)]"
               />
             </div>
           </div>
