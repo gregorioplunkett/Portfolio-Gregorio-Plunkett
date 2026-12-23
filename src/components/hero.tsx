@@ -87,8 +87,8 @@ export function Hero() {
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end md:gap-8">
-          <div className="max-w-2xl space-y-6 pb-4 md:pb-20">
+        <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end md:gap-6">
+          <div className="min-w-0 flex-1 space-y-6 pb-4 md:pb-20">
             {content.profile.available && (
               <div className="inline-flex items-center gap-2 rounded-full border border-sage bg-mint/55 px-3 py-1 text-xs font-medium text-navy dark:border-sage/35 dark:bg-sage/15 dark:text-mint">
                 <span className="relative flex h-2 w-2">
@@ -102,7 +102,7 @@ export function Hero() {
             <div className="space-y-3">
               <h1
                 aria-label={fullName}
-                className="relative text-5xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl lg:text-7xl"
+                className="relative text-4xl font-bold leading-[1.06] tracking-tight text-fg sm:text-5xl lg:text-[3.6rem] md:whitespace-nowrap"
               >
                 {/* Invisible spacer to prevent layout shift while typing */}
                 <span aria-hidden="true" className="invisible select-none">
@@ -110,7 +110,7 @@ export function Hero() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 inline-flex flex-wrap items-baseline"
+                  className="absolute inset-0 inline-flex flex-wrap items-baseline md:flex-nowrap"
                 >
                   <span>{fullName.slice(0, typedCount)}</span>
                   <motion.span
@@ -220,13 +220,13 @@ export function Hero() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-4 bottom-0 top-8 -z-10 rounded-full bg-gradient-to-t from-mint/60 via-steel/25 to-transparent blur-3xl dark:from-indigo/60 dark:via-steel/20"
             />
-            <div className="relative aspect-[712/1000] w-64 sm:w-72 md:w-80 lg:w-[350px]">
+            <div className="relative aspect-[712/1000] w-64 sm:w-72 md:w-72 lg:w-[325px]">
               <Image
                 src={content.profile.avatar}
                 alt={content.profile.name}
                 fill
                 priority
-                sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, (max-width: 1024px) 320px, 350px"
+                sizes="(max-width: 640px) 256px, (max-width: 1024px) 288px, 325px"
                 className="object-contain object-bottom drop-shadow-[0_14px_24px_rgba(2,8,135,0.18)] dark:drop-shadow-[0_14px_28px_rgba(198,235,190,0.14)]"
               />
             </div>
