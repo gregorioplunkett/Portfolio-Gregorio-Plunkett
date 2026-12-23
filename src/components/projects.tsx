@@ -113,7 +113,7 @@ export function Projects() {
                       )}
                     </div>
 
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-fg-body">
+                    <p className="mt-2 flex-1 text-justify text-sm leading-relaxed text-fg-body">
                       {project.shortDescription}
                     </p>
 
@@ -249,7 +249,7 @@ export function Projects() {
                 </div>
               )}
 
-              <p className="mt-5 text-sm leading-relaxed text-fg-body">
+              <p className="mt-5 text-justify text-sm leading-relaxed text-fg-body">
                 {selectedProject.fullDescription}
               </p>
 
@@ -257,7 +257,7 @@ export function Projects() {
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
                   {content.projects.highlightsLabel}
                 </h4>
-                <ul className="mt-3 space-y-2 text-sm text-fg-body">
+                <ul className="mt-3 space-y-2 text-justify text-sm text-fg-body">
                   {selectedProject.highlights.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
