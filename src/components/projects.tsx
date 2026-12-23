@@ -49,10 +49,7 @@ export function Projects() {
         className="mx-auto max-w-5xl px-4 sm:px-6"
       >
         <div className="mb-10 max-w-xl space-y-2">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
-            {content.projects.eyebrow}
-          </p>
-          <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
+          <h2 className="text-3xl font-bold tracking-tight text-fg sm:text-4xl">
             {content.projects.title}
           </h2>
           <p className="text-sm leading-relaxed text-fg-body sm:text-base">

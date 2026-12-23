@@ -19,6 +19,33 @@ export function Hero() {
   const { content, locale } = useLanguage();
   const { showToast } = useToast();
   const [localTime, setLocalTime] = useState<string>("");
+  const fullName = content.profile.name;
+  const [typedCount, setTypedCount] = useState(0);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      const id = setTimeout(() => setTypedCount(fullName.length), 0);
+      return () => clearTimeout(id);
+    }
+
+    let current = 0;
+    const startTimer = setTimeout(() => {
+      const interval = setInterval(() => {
+        current += 1;
+        setTypedCount(current);
+        if (current >= fullName.length) {
+          clearInterval(interval);
+        }
+      }, 65);
+      return () => clearInterval(interval);
+    }, 180);
+
+    return () => clearTimeout(startTimer);
+  }, [fullName]);
 
   useEffect(() => {
     const formatTime = () => {
@@ -81,8 +108,30 @@ export function Hero() {
             )}
 
             <div className="space-y-3">
-              <h1 className="text-4xl font-bold tracking-tight text-fg sm:text-5xl">
-                {content.profile.name}
+              <h1
+                aria-label={fullName}
+                className="relative text-5xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl lg:text-7xl"
+              >
+                {/* Invisible spacer to prevent layout shift while typing */}
+                <span aria-hidden="true" className="invisible select-none">
+                  {fullName}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 inline-flex flex-wrap items-baseline"
+                >
+                  <span>{fullName.slice(0, typedCount)}</span>
+                  <motion.span
+                    animate={{ opacity: [1, 1, 0, 0] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 0.9,
+                      times: [0, 0.5, 0.51, 1],
+                      ease: "linear",
+                    }}
+                    className="ml-1 inline-block h-[0.82em] w-[3px] translate-y-[0.06em] rounded-full bg-accent"
+                  />
+                </span>
               </h1>
               <p className="font-mono text-base font-medium text-accent sm:text-lg">
                 {content.profile.role}
