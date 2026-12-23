@@ -33,18 +33,15 @@ export function Hero() {
     }
 
     let current = 0;
-    const startTimer = setTimeout(() => {
-      const interval = setInterval(() => {
-        current += 1;
-        setTypedCount(current);
-        if (current >= fullName.length) {
-          clearInterval(interval);
-        }
-      }, 65);
-      return () => clearInterval(interval);
-    }, 180);
+    const interval = setInterval(() => {
+      current += 1;
+      setTypedCount(current);
+      if (current >= fullName.length) {
+        clearInterval(interval);
+      }
+    }, 38);
 
-    return () => clearTimeout(startTimer);
+    return () => clearInterval(interval);
   }, [fullName]);
 
   useEffect(() => {
@@ -89,12 +86,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-80 max-w-3xl rounded-full bg-gradient-to-b from-mint/60 via-steel/20 to-transparent blur-3xl dark:from-indigo/40 dark:via-steel/15"
       />
 
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-        className="mx-auto max-w-5xl px-4 sm:px-6"
-      >
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col-reverse items-start justify-between gap-10 md:flex-row md:items-center">
           <div className="max-w-2xl space-y-6">
             {content.profile.available && (
@@ -122,13 +114,21 @@ export function Hero() {
                 >
                   <span>{fullName.slice(0, typedCount)}</span>
                   <motion.span
-                    animate={{ opacity: [1, 1, 0, 0] }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 0.9,
-                      times: [0, 0.5, 0.51, 1],
-                      ease: "linear",
-                    }}
+                    animate={
+                      typedCount < fullName.length
+                        ? { opacity: [1, 1, 0, 0] }
+                        : { opacity: 0 }
+                    }
+                    transition={
+                      typedCount < fullName.length
+                        ? {
+                            repeat: Infinity,
+                            duration: 0.7,
+                            times: [0, 0.5, 0.51, 1],
+                            ease: "linear",
+                          }
+                        : { duration: 0.25, ease: "easeOut" }
+                    }
                     className="ml-1 inline-block h-[0.82em] w-[3px] translate-y-[0.06em] rounded-full bg-accent"
                   />
                 </span>
@@ -227,7 +227,7 @@ export function Hero() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
