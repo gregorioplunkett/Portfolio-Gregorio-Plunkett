@@ -164,7 +164,7 @@ export const es: PortfolioContent = {
         stack: ["Python", "Plotly", "Streamlit", "Machine Learning", "Api NBA Stats", "SQLite", "Pandas", "NumPy", "Matplotlib"],
         repoUrl: "https://github.com/gregorioplunkett/NBA-CourtLens",
         demoUrl: "https://nbacourtlens.streamlit.app/",
-        image: "/images/nbacourtlens.png",
+        image: "/images/undead.png",
         accent: "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
       },
       {

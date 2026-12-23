@@ -144,6 +144,37 @@ export const en: PortfolioContent = {
     highlightsLabel: "Key highlights",
     closeModal: "Close",
     items: [
+      
+      {
+        id: "undead-flags",
+        title: "Undead Flags",
+        category: "personal",
+        role: "Full Stack Developer",
+        year: "2026",
+        shortDescription:
+          "2D pixel-art browser defense game where you hold off waves of zombies by typing the English names of world flags as fast as possible.",
+        fullDescription:
+          "Browser-based 2D pixel-art defense game rendered pixel-perfectly on HTML5 Canvas. Displays one world flag at a time with a typing prompt: exact matches deal full damage to the nearest zombie with speed and streak bonuses, minor spelling typos deal reduced damage, and misses automatically cycle the flag. Features progressive zombie waves, combat VFX, score/stats tracking, and 8-bit retro sound effects.",
+        highlights: [
+          "Pixel-perfect HTML5 Canvas 2D game loop featuring animated soldier and zombie sprites plus combat VFX.",
+          "Full world countries & flags database (flag-icons) with spelling tolerance evaluation, speed bonuses, and streak multipliers.",
+          "Horizontal lane combat with progressively challenging zombie waves.",
+          "Start, Pause, and Game Over screens, score & accuracy stats, and retro 8-bit audio feedback.",
+        ],
+        stack: [
+          "TypeScript",
+          "Vite",
+          "HTML5 Canvas",
+          "CSS",
+          "flag-icons",
+          "Vercel",
+        ],
+        repoUrl: "https://github.com/gregorioplunkett/Undead-Flags",
+        demoUrl: "https://undead-flags.vercel.app/",
+        image: "/images/undead.png",
+        accent:
+          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#38369A]/45 dark:via-[#A9DBB8]/20",
+      },
       {
         id: "nba-courtlens",
         title: "NBA CourtLens",
@@ -177,36 +208,6 @@ export const en: PortfolioContent = {
         image: "/images/nbacourtlens.png",
         accent:
           "from-[#C6EBBE]/65 via-[#A9DBB8]/30 to-transparent dark:from-[#38369A]/45 dark:via-[#7CA5B8]/20",
-      },
-      {
-        id: "undead-flags",
-        title: "Undead Flags",
-        category: "personal",
-        role: "Full Stack Developer",
-        year: "2026",
-        shortDescription:
-          "2D pixel-art browser defense game where you hold off waves of zombies by typing the English names of world flags as fast as possible.",
-        fullDescription:
-          "Browser-based 2D pixel-art defense game rendered pixel-perfectly on HTML5 Canvas. Displays one world flag at a time with a typing prompt: exact matches deal full damage to the nearest zombie with speed and streak bonuses, minor spelling typos deal reduced damage, and misses automatically cycle the flag. Features progressive zombie waves, combat VFX, score/stats tracking, and 8-bit retro sound effects.",
-        highlights: [
-          "Pixel-perfect HTML5 Canvas 2D game loop featuring animated soldier and zombie sprites plus combat VFX.",
-          "Full world countries & flags database (flag-icons) with spelling tolerance evaluation, speed bonuses, and streak multipliers.",
-          "Horizontal lane combat with progressively challenging zombie waves.",
-          "Start, Pause, and Game Over screens, score & accuracy stats, and retro 8-bit audio feedback.",
-        ],
-        stack: [
-          "TypeScript",
-          "Vite",
-          "HTML5 Canvas",
-          "CSS",
-          "flag-icons",
-          "Vercel",
-        ],
-        repoUrl: "https://github.com/gregorioplunkett/Undead-Flags",
-        demoUrl: "https://undead-flags.vercel.app/",
-        image: "/images/undead.png",
-        accent:
-          "from-[#A9DBB8]/60 via-[#7CA5B8]/25 to-transparent dark:from-[#38369A]/45 dark:via-[#A9DBB8]/20",
       },
       {
         id: "agente-fisica",
