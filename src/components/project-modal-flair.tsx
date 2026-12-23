@@ -81,11 +81,11 @@ function NbaCourtLensFlair() {
   );
 }
 
-/* 0b. Undead Flags — Soldado pixel-art disparando ráfagas con retroceso */
+/* 0b. Undead Flags — Soldado pixel-art sin fondo disparando ráfagas con retroceso */
 function UndeadFlagsFlair() {
   return (
-    <div className="relative flex h-20 w-44 items-center overflow-hidden">
-      {/* Soldier sprite with crisp shooting recoil */}
+    <div className="relative flex h-20 w-44 items-end overflow-hidden pb-1.5">
+      {/* Transparent soldier sprite standing directly on the ground with recoil */}
       <motion.div
         animate={{ x: [0, -3, 0, -2, 0] }}
         transition={{
@@ -94,60 +94,61 @@ function UndeadFlagsFlair() {
           times: [0, 0.12, 0.28, 0.45, 0.65],
           ease: "easeOut",
         }}
-        className="relative z-10 h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-[#e5eaf0] shadow-xs"
+        className="relative z-10 h-[70px] w-[62px] shrink-0"
       >
         <Image
-          src="/images/soldado-disparando.webp"
+          src="/images/soldado-disparando-transparent.png"
           alt="Undead Flags Soldier"
           fill
+          unoptimized
           sizes="64px"
-          className="object-contain object-bottom p-0.5 [image-rendering:pixelated]"
+          className="object-contain object-bottom [image-rendering:pixelated]"
         />
       </motion.div>
 
-      {/* Tracer bullets firing from the rifle barrel to the right */}
-      <div className="relative h-16 flex-1 overflow-hidden">
+      {/* Tracer bullets firing from the rifle muzzle to the right */}
+      <div className="relative h-[70px] flex-1 overflow-hidden">
         {[0, 0.45, 0.9].map((delay, idx) => (
           <motion.span
             key={idx}
-            initial={{ x: -4, opacity: 0 }}
-            animate={{ x: [-4, 108], opacity: [0, 1, 1, 0] }}
+            initial={{ x: -6, opacity: 0 }}
+            animate={{ x: [-6, 112], opacity: [0, 1, 1, 0] }}
             transition={{
               repeat: Infinity,
-              duration: 0.75,
+              duration: 0.72,
               delay,
-              repeatDelay: 0.75,
+              repeatDelay: 0.78,
               ease: "linear",
             }}
-            className="absolute top-[29px] h-[3px] w-4 rounded-full bg-gradient-to-r from-amber-400 via-mint to-primary shadow-[0_0_6px_rgba(251,191,36,0.75)]"
+            className="absolute top-[22px] h-[3px] w-4 rounded-full bg-gradient-to-r from-amber-400 via-mint to-primary shadow-[0_0_6px_rgba(251,191,36,0.8)]"
           />
         ))}
 
         {/* Impact spark at the far right */}
         <motion.span
           animate={{
-            scale: [0.3, 1.3, 0.3],
-            opacity: [0, 0.9, 0],
+            scale: [0.3, 1.35, 0.3],
+            opacity: [0, 0.95, 0],
           }}
           transition={{
             repeat: Infinity,
-            duration: 0.75,
-            delay: 0.62,
-            repeatDelay: 0.75,
+            duration: 0.72,
+            delay: 0.6,
+            repeatDelay: 0.78,
             ease: "easeOut",
           }}
-          className="absolute right-1.5 top-[25px] h-2.5 w-2.5 rounded-full bg-mint shadow-[0_0_8px_rgba(198,235,190,0.9)] dark:bg-mint"
+          className="absolute right-1.5 top-[18px] h-2.5 w-2.5 rounded-full bg-mint shadow-[0_0_8px_rgba(198,235,190,0.95)]"
         />
+      </div>
 
-        {/* Subtle pixel ground line */}
-        <div className="absolute inset-x-0 bottom-1 flex h-1.5 gap-[2px]">
-          {Array.from({ length: 8 }).map((_, idx) => (
-            <span
-              key={idx}
-              className="h-full flex-1 rounded-[1px] bg-steel/35 dark:bg-steel/25"
-            />
-          ))}
-        </div>
+      {/* Subtle pixel ground strip running beneath the entire scene */}
+      <div className="absolute inset-x-0 bottom-0 flex h-1.5 gap-[2px]">
+        {Array.from({ length: 12 }).map((_, idx) => (
+          <span
+            key={idx}
+            className="h-full flex-1 rounded-[1px] bg-steel/40 dark:bg-steel/30"
+          />
+        ))}
       </div>
     </div>
   );

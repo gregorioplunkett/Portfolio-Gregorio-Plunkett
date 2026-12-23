@@ -17,7 +17,7 @@ export const en: PortfolioContent = {
     headline:
       "I build fast, accessible, and scalable web applications with a strong focus on user experience and maintainable code.",
     availability: "Available for new opportunities",
-    available: true,
+    available: false,
     location: "Bahía Blanca, Argentina",
     timezone: "America/Argentina/Buenos_Aires",
     avatar: "/images/FotoPortf.png",
